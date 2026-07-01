@@ -1,0 +1,78 @@
+
+<div class="find-donor-container">
+
+    <div class="page-header">
+        <h1>Find Blood Donor</h1>
+        <p>Search available donors by blood group</p>
+    </div>
+
+    <!-- Search Card -->
+    <div class="search-card">
+
+        <div class="form-group">
+            <label>Select Blood Group</label>
+
+            <select [(ngModel)]="selectedBloodGroup">
+                <option value="">Choose Blood Group</option>
+                <option>A+</option>
+                <option>A-</option>
+                <option>B+</option>
+                <option>B-</option>
+                <option>AB+</option>
+                <option>AB-</option>
+                <option>O+</option>
+                <option>O-</option>
+            </select>
+        </div>
+
+        <button class="search-btn" (click)="searchDonors()">
+            Search Donors
+        </button>
+
+    </div>
+
+    <!-- Result Section -->
+    <div *ngIf="donors.length > 0" class="result-section">
+
+        <h2>Available Donors</h2>
+
+        <div class="donor-grid">
+
+            <div class="donor-card" *ngFor="let donor of donors">
+
+                <div class="card-header">
+                    <div class="avatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h3>{{donor.name}}</h3>
+                        <span>{{donor.bloodGroup}}</span>
+                    </div>
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+                        <i class="fa-solid fa-phone"></i>
+                        {{donor.phone}}
+                    </p>
+
+                    <p>
+                        <i class="fa-solid fa-location-dot"></i>
+                        {{donor.city}}
+                    </p>
+
+                    <p class="status available">
+                        Available
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

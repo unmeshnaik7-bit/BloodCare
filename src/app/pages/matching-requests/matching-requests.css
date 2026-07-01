@@ -1,0 +1,61 @@
+.container {
+  max-width: 1000px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+h2 {
+  text-align: center;
+  font-weight: 700;
+  margin-bottom: 25px;
+  color: #dc3545;
+}
+
+.card {
+  border: none;
+  border-radius: 15px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+
+.card-body {
+  padding: 20px;
+}
+
+.card-body h5 {
+  color: #dc3545;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.card-body p {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.card-body strong {
+  color: #333;
+}
+
+.status-pending {
+  color: orange;
+  font-weight: bold;
+}
+
+.status-accepted {
+  color: green;
+  font-weight: bold;
+}
+
+.no-data {
+  text-align: center;
+  font-size: 18px;
+  color: gray;
+  margin-top: 40px;
+}

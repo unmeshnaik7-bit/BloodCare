@@ -1,0 +1,106 @@
+<div class="requests-container">
+
+  <div class="page-header">
+    <h1>My Blood Requests</h1>
+    <p>Track all your submitted blood requests</p>
+  </div>
+
+  <div class="stats-card">
+    <h2>Total Requests</h2>
+    <span>{{ requests.length }}</span>
+  </div>
+
+  <div class="request-grid">
+
+    <div class="request-card" *ngFor="let request of requests">
+
+      <div class="card-top">
+        <span class="blood-badge">
+          {{ request.bloodGroup }}
+        </span>
+
+        <span class="request-id">
+          #{{ request.id }}
+        </span>
+      </div>
+
+      <h3>{{ request.patientName }}</h3>
+
+      <div class="info">
+
+        <p>
+          🏥 {{ request.hospitalName }}
+        </p>
+
+        <p>
+          📍 {{ request.city }}
+        </p>
+
+        <p>
+          🩸 Units Needed:
+          {{ request.unitsNeeded }}
+        </p>
+
+        <p>
+          👤 {{ request.contactPersonName }}
+        </p>
+
+        <p>
+          📞 {{ request.contactNumber }}
+        </p>
+        <p>
+          <strong>Status:</strong>
+          {{ request.status }}
+        </p>
+
+
+
+        <div *ngIf="request.status === 'ACCEPTED'" class="mt-3">
+
+          <hr>
+
+          <h6 class="text-success">
+            Donor Information
+          </h6>
+
+          <p>
+            <strong>Accepted By:</strong>
+            {{ request.acceptedDonorName }}
+          </p>
+
+          <p>
+            <strong>Donor Phone:</strong>
+            {{ request.acceptedDonorPhone }}
+          </p>
+
+          <a [href]="'tel:' + request.acceptedDonorPhone" class="btn btn-success btn-sm">
+            📞 Call Donor
+          </a>
+
+        </div>
+
+      </div>
+
+      <div class="card-footer">
+
+        <button class="edit-btn" (click)="updateRequest(request)">
+          Edit
+        </button>
+
+        <button class="delete-btn" (click)="deleteRequest(request.id)"> Delete
+        </button>
+
+        <button *ngIf="request.status === 'ACCEPTED'" class="complete-btn" (click)="completeRequest(request)">
+          Complete
+        </button>
+       
+
+
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

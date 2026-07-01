@@ -1,0 +1,64 @@
+<div class="container mt-4">
+
+  <h2 class="text-success mb-4">
+    Accepted Requests
+  </h2>
+
+  <div *ngIf="requests.length === 0">
+    <p>No accepted requests found.</p>
+  </div>
+
+  <div
+    class="card mb-3"
+    *ngFor="let request of requests">
+
+    <div class="card-body">
+
+      <h5>{{ request.patientName }}</h5>
+
+      <p>
+        <strong>Blood Group:</strong>
+        {{ request.bloodGroup }}
+      </p>
+
+      <p>
+        <strong>Hospital:</strong>
+        {{ request.hospitalName }}
+      </p>
+
+      <p>
+        <strong>City:</strong>
+        {{ request.city }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+
+        <span class="badge bg-success">
+          {{ request.status }}
+        </span>
+
+      </p>
+
+      
+    <p>
+        <strong>Contact Person:</strong>
+        {{request.contactPersonName}}
+    </p>
+
+    <p>
+        <strong>Contact Number</strong>
+        {{request.contactNumber}}
+    </p>
+
+   <a
+  [href]="'tel:' + request.contactNumber"
+  class="btn btn-success mt-2">
+  📞 Call Now
+</a>
+
+    </div>
+
+  </div>
+
+</div>

@@ -1,0 +1,45 @@
+<div class="container py-5">
+
+  <div class="notification-card">
+
+    <div class="header">
+      <h2>
+        <i class="fa-solid fa-bell"></i>
+        Notifications
+      </h2>
+    </div>
+
+    <div class="notification-item" *ngFor="let notification of notifications" (click)="markAsRead(notification)"
+      [ngClass]="notification.isRead ? 'read' : 'unread'">
+
+      <div class="icon">
+        <i class="fa-solid fa-bell"></i>
+      </div>
+
+      <div class="content">
+
+        <h5>
+          {{ notification.message }}
+
+          <!-- 🔥 NEW BADGE -->
+          <span *ngIf="!notification.isRead" class="badge bg-danger ms-2">
+            New
+          </span>
+
+          <!-- 🔥 READ STATUS LABEL -->
+          <span *ngIf="notification.isRead" class="badge bg-success ms-2">
+            Read
+          </span>
+        </h5>
+
+        <p class="text-muted">
+          {{ notification.createdAt }}
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

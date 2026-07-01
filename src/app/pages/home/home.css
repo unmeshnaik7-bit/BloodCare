@@ -1,0 +1,788 @@
+/* ==========================================================================
+   1. ANGULAR COMPONENT WRAPPER & LIGHT LAYOUT RESETS
+   ========================================================================== */
+:host {
+    display: block;
+    width: 100%;
+    min-height: 100vh;
+    background-color: #c9d9ea; /* Clean light gray-blue backdrop */
+    font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+    color: #2D3748; /* Soft dark slate for better readability */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.section-margin {
+    margin: 60px 0;
+}
+
+/* ==========================================================================
+   2. EMERGENCY NOTIFICATION BAR (HIGH VISIBILITY LIGHT MODE)
+   ========================================================================== */
+.notification-bar {
+    background: linear-gradient(135deg, #E53E3E, #E63946); /* Urgent medical red */
+    color: #ffffff;
+    padding: 14px 0;
+    font-weight: 500;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(229, 62, 62, 0.2);
+}
+
+.notification-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.notification-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.notification-left i {
+    animation: pulse 1.5s infinite;
+    font-size: 1.1rem;
+}
+
+.respond-btn {
+    background-color: #ffffff;
+    color: #E63946;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease-in-out;
+}
+
+.respond-btn:hover {
+    background-color: #1A202C; /* Deep dark blue-gray on hover */
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   3. HERO SECTION (FRESH LIGHT GRAPHIC)
+   ========================================================================== */
+.hero {
+    background: radial-gradient(circle at 80% 20%, rgba(230, 57, 70, 0.05) 0%, #ffffff 100%);
+    padding: 90px 0;
+    border-bottom: 1px solid #E2E8F0;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.hero-tag {
+    background-color: rgba(230, 57, 70, 0.1); /* Soft transparent red */
+    color: #E63946;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    line-height: 1.2;
+    color: #1A202C; /* High contrast heading */
+    margin-bottom: 20px;
+}
+
+.hero-content h2 span {
+    color: #E63946;
+    position: relative;
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    color: #4A5568; /* Readable paragraph gray */
+    margin-bottom: 35px;
+    max-width: 500px;
+}
+
+.hero-btns {
+    display: flex;
+    gap: 16px;
+}
+
+.btn {
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s ease-in-out;
+    display: inline-block;
+}
+
+.btn-fill {
+    background-color: #E63946;
+    color: #ffffff;
+    box-shadow: 0 4px 14px rgba(230, 57, 70, 0.25);
+}
+
+.btn-fill:hover {
+    background-color: #D32F2F;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.4);
+}
+
+.btn-outline {
+    border: 2px solid #CBD5E1;
+    color: #4A5568;
+    background-color: #ffffff;
+}
+
+.btn-outline:hover {
+    background-color: #F8FAFC;
+    border-color: #E63946;
+    color: #E63946;
+    transform: translateY(-3px);
+}
+/* ==========================================================================
+   THE DIGITAL HEARTBEAT LIFELINE ANIMATION STYLING
+   ========================================================================== */
+.hero-graphic-side {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.lifeline-animation-wrapper {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background Soft Glow Effect */
+.radar-glow {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, rgba(230, 57, 70, 0.12) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    animation: pulseGlow 2s infinite ease-in-out;
+}
+
+/* Main Medical Monitor Display Circle */
+.monitor-circle {
+    position: relative;
+    width: 220px;
+    height: 220px;
+    background-color: #ffffff;
+    border: 3px solid #CBD5E1;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.06);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2;
+}
+
+/* Subtle Grid lines just like a real hospital monitor */
+.monitor-grid {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(241, 245, 249, 0.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(241, 245, 249, 0.6) 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-position: center;
+}
+
+/* ECG / Pulse Line Styling & Animation */
+.ecg-line-svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.ecg-line-svg path {
+    fill: none;
+    stroke: #E63946; /* Emergency Red */
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawLine 3s infinite linear;
+}
+
+/* Center Blood Droplet floating beautifully */
+.center-droplet {
+    position: relative;
+    z-index: 3;
+    background-color: #ffffff;
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2rem;
+    color: #E63946;
+    box-shadow: 0 4px 15px rgba(230, 57, 70, 0.2);
+    animation: floatHeartbeat 1.5s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   ANIMATIONS KEYFRAMES
+   ========================================================================== */
+/* Background Glow ka dhime se badhna aur kam hona */
+@keyframes pulseGlow {
+    0%, 100% { transform: scale(0.9); opacity: 0.6; }
+    50% { transform: scale(1.1); opacity: 1; }
+}
+
+/* ECG Line ko left to right chalane ka super smooth effect */
+@keyframes drawLine {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Droplet ka pulse aur floating effect ek sath */
+@keyframes floatHeartbeat {
+    0%, 100% { transform: scale(1); }
+    25% { transform: scale(1.12); }
+    40% { transform: scale(1); }
+    55% { transform: scale(1.08); }
+}
+
+/* Verified Badge layout fix */
+.verified-badge {
+    position: absolute;
+    bottom: 25px;
+    right: 25px;
+    background: #ffffff;
+    padding: 6px;
+    border-radius: 50%;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    border: 1px solid #E2E8F0;
+    z-index: 4;
+}
+
+.verified-badge-inner {
+    background-color: #38A169;
+    color: white;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+/* ==========================================================================
+   4. SLIDER SECTION (ACTIVE REQUESTS - CRISP WHITE CARDS)
+   ========================================================================== */
+.flex-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.section-title-block {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.section-title-block i {
+    color: #E63946;
+    font-size: 1.5rem;
+}
+
+.section-title-block h3 {
+    font-size: 1.5rem;
+    color: #1A202C;
+}
+
+.view-all, .view-all:visited {
+    color: #E63946;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease-in-out;
+}
+
+.view-all:hover {
+    color: #1A202C;
+    gap: 10px;
+}
+
+.slider-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.slider-track {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 5px 25px 5px;
+    scrollbar-width: none;
+}
+
+.slider-track::-webkit-scrollbar {
+    display: none;
+}
+
+.slide-card {
+    min-width: 350px;
+    background-color: #ffffff; /* Pure white crisp card */
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+    border: 1px solid #E2E8F0;
+    border-left: 5px solid #DD6B20; /* Soft amber indicator */
+    transition: all 0.2s ease-in-out;
+}
+
+.slide-card:hover {
+    transform: translateY(-5px);
+    border-color: #CBD5E1;
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.08);
+}
+
+.slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+}
+
+.patient-name {
+    font-weight: 600;
+    color: #1A202C;
+    font-size: 1.1rem;
+}
+
+.status-badge {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.status-badge.pending {
+    background-color: rgba(221, 107, 32, 0.1);
+    color: #DD6B20;
+}
+
+.status-badge.approved {
+    background-color: rgba(56, 161, 105, 0.1);
+    color: #38A169;
+}
+
+.slide-body {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    font-size: 0.9rem;
+    color: #4A5568;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.info-item i {
+    color: #E63946;
+    width: 16px;
+}
+
+.req-blood-badge {
+    background-color: #E63946;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(230, 57, 70, 0.2);
+}
+
+.slide-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #EDF2F7;
+    padding-top: 14px;
+}
+
+.match-count {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #4A5568;
+}
+
+.btn-track {
+    background-color: #F1F5F9;
+    border: 1px solid #E2E8F0;
+    color: #4A5568;
+    text-decoration: none;
+    padding: 6px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-track:hover {
+    background-color: #E63946;
+    border-color: #E63946;
+    color: #ffffff;
+}
+
+.slider-btn {
+    background: #ffffff;
+    border: 1px solid #E2E8F0;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    cursor: pointer;
+    position: absolute;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease-in-out;
+    color: #4A5568;
+}
+
+.slider-btn:hover {
+    background-color: #E63946;
+    color: #ffffff;
+    border-color: #E63946;
+}
+
+.slider-btn.prev { left: -20px; }
+.slider-btn.next { right: -20px; }
+
+/* ==========================================================================
+   5. BLOOD GROUP AVAILABILITY GRID (CLEAN LIGHT STYLING)
+   ========================================================================== */
+.grid-6 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.blood-card {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    transition: all 0.2s ease-in-out;
+    border: 1px solid #E2E8F0;
+    position: relative;
+    overflow: hidden;
+}
+
+.blood-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+    border-color: rgba(230, 57, 70, 0.3);
+}
+
+.drop-icon {
+    position: relative;
+    display: inline-block;
+    margin-bottom: 12px;
+}
+
+.drop-icon i {
+    font-size: 3.5rem;
+    color: rgba(230, 57, 70, 0.08);
+    transition: all 0.2s ease-in-out;
+}
+
+.blood-card:hover .drop-icon i {
+    color: rgba(230, 57, 70, 0.15);
+}
+
+.drop-text {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #E63946;
+}
+
+.blood-info h4 {
+    font-size: 1.1rem;
+    color: #1A202C;
+    margin-bottom: 4px;
+}
+
+.blood-info p {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #718096;
+}
+
+.blood-info span {
+    font-size: 0.75rem;
+    color: #38A169;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   6. SPLIT LAYOUT (TABLES & TOP DONORS LIGHT GRID)
+   ========================================================================== */
+.split-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 30px;
+}
+
+.table-container {
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    border: 1px solid #E2E8F0;
+    overflow-x: auto;
+}
+
+::ng-deep .table-container table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+::ng-deep .table-container th {
+    padding: 14px 16px;
+    color: #1A202C;
+    font-weight: 600;
+    border-bottom: 2px solid #EDF2F7;
+    font-size: 0.9rem;
+    background-color: #F8FAFC;
+}
+
+::ng-deep .table-container td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #EDF2F7;
+    font-size: 0.9rem;
+    color: #4A5568;
+}
+
+::ng-deep .table-container tr:last-child td {
+    border-bottom: none;
+}
+
+.badge-blood {
+    background-color: rgba(230, 57, 70, 0.1);
+    color: #E63946;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: 700;
+}
+
+.time-alert {
+    color: #E63946;
+    font-weight: 600;
+}
+
+/* Top Donors Section */
+.donor-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.donor-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    border: 1px solid #E2E8F0;
+    transition: all 0.2s ease-in-out;
+}
+
+.donor-card:hover {
+    transform: translateX(5px);
+    border-color: #CBD5E1;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    background-color: #EDF2F7;
+    color: #4A5568;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    border: 1px solid #E2E8F0;
+}
+
+.donor-card h4 {
+    font-size: 0.95rem;
+    color: #1A202C;
+}
+
+.donor-card .loc {
+    font-size: 0.8rem;
+    color: #718096;
+}
+
+.blood-type {
+    margin-left: auto;
+    font-weight: 700;
+    color: #E63946;
+    background: rgba(230, 57, 70, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+/* ==========================================================================
+   7. STATS BAR (CLEAN LIGHT PROFESSIONAL LOOK)
+   ========================================================================== */
+.stats-bar {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    color: #1A202C;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    border: 1px solid #E2E8F0;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.stat-icon {
+    width: 60px;
+    height: 60px;
+    background-color: rgba(230, 57, 70, 0.06);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    color: #E63946;
+    border: 1px solid rgba(230, 57, 70, 0.1);
+}
+
+.stat-info h4 {
+    font-size: 1.8rem;
+    line-height: 1.2;
+    font-weight: 700;
+    color: #1A202C;
+}
+
+.stat-info p {
+    font-size: 0.9rem;
+    color: #718096;
+}
+
+/* ==========================================================================
+   8. ANIMATIONS & RESPONSIVE DESIGN
+   ========================================================================== */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.1); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.1); }
+    70% { transform: scale(1); }
+}
+
+@media (max-width: 992px) {
+    .hero-grid, .split-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero {
+        text-align: center;
+        padding: 50px 0;
+    }
+    .hero-content p {
+        margin: 0 auto 35px auto;
+    }
+    .hero-btns {
+        justify-content: center;
+    }
+    .hero-graphic-side {
+        margin-top: 40px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-content h2 {
+        font-size: 2.2rem;
+    }
+    .stats-bar {
+        padding: 30px 20px;
+    }
+    .notification-content {
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+

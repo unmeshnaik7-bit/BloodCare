@@ -1,0 +1,60 @@
+<!-- <h2>Total Requests: {{ requests.length }}</h2>
+
+<pre>{{ requests | json }}</pre> -->
+
+
+<div class="container mt-4">
+
+  <h2>Matching Blood Requests</h2>
+
+  <div *ngIf="requests.length === 0">
+    <p>No matching requests found.</p>
+  </div>
+
+  <div class="card mb-3" *ngFor="let request of requests">
+
+    <div class="card-body">
+
+      <h5>
+        Patient: {{ request.patientName }}
+      </h5>
+
+      <p>
+        <strong>Blood Group:</strong>
+        {{ request.bloodGroup }}
+      </p>
+
+      <p>
+        <strong>City:</strong>
+        {{ request.city }}
+      </p>
+
+      <p>
+        <strong>Hospital:</strong>
+        {{ request.hospitalName }}
+      </p>
+
+      <p>
+        <strong>Units Needed:</strong>
+        {{ request.unitsNeeded }}
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+
+        <span [class.status-pending]="request.status === 'PENDING'"
+          [class.status-accepted]="request.status === 'ACCEPTED'">
+          {{ request.status }}
+        </span>
+      </p>
+
+      <button class="btn btn-success mt-2" (click)="acceptRequets(request.id)"
+       *ngIf="request.status === 'PENDING'">
+        Accept Request
+      </button>
+
+    </div>
+
+  </div>
+
+</div>

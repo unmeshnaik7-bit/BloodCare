@@ -1,0 +1,189 @@
+/* =========================
+   BLOODCARE REGISTER PAGE
+========================= */
+
+
+/* Container */
+.main-container {
+    min-height: 100vh;
+    min-width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 15px;
+    background: #0f1219;
+}
+
+/* Card */
+.glass-card {
+    width: 100%;
+    max-width: 950px;
+
+     background: #161b26;
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    border-radius: 25px;
+    padding: 40px;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.35),
+        0 0 25px rgba(120, 72, 72, 0.099);
+}
+
+/* Heading */
+.form-side h2 {
+    color: white;
+    font-weight: 700;
+}
+
+.form-side p {
+    color: #cbd5e1 !important;
+}
+
+/* Blood Icon */
+.fa-droplet {
+    color: #ef4444;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%{
+        transform: scale(1);
+    }
+
+    50%{
+        transform: scale(1.1);
+    }
+
+    100%{
+        transform: scale(1);
+    }
+}
+
+/* Inputs */
+.form-control,
+.form-select {
+
+    height: 55px;
+
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+
+    border-radius: 12px;
+
+    color: white;
+
+    transition: all .3s ease;
+}
+
+/* Placeholder */
+.form-control::placeholder {
+    color: #cbd5e1;
+}
+
+/* Date icon */
+input[type="date"] {
+    color: #cbd5e1;
+}
+
+/* Dropdown options */
+.form-select option {
+    color: black;
+}
+
+/* Focus Effect */
+.form-control:focus,
+.form-select:focus {
+
+    background: rgba(255,255,255,0.12);
+
+    border-color: #ef4444;
+
+    box-shadow: 0 0 15px rgba(239,68,68,0.4);
+
+    color: white;
+}
+
+/* Readonly Age */
+input[readonly] {
+    background: rgba(255,255,255,0.05);
+    cursor: not-allowed;
+}
+
+/* Checkbox */
+.form-check-input {
+    border: 2px solid #ef4444;
+}
+
+.form-check-input:checked {
+    background-color: #ef4444;
+    border-color: #ef4444;
+}
+
+.form-check-label {
+    color: #e2e8f0;
+}
+
+/* Submit Button */
+.btn-submit {
+
+    height: 58px;
+
+    border: none;
+    border-radius: 14px;
+
+    background: linear-gradient(
+        135deg,
+        #dc2626,
+        #ef4444
+    );
+
+    color: white;
+    font-weight: 600;
+    font-size: 17px;
+
+    transition: all .3s ease;
+}
+
+/* Hover */
+.btn-submit:hover {
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 25px rgba(239,68,68,0.45);
+}
+
+/* Login Link */
+a {
+    transition: .3s;
+}
+
+a:hover {
+    color: #ff6b6b !important;
+}
+
+/* Autofill Fix */
+input:-webkit-autofill {
+    -webkit-text-fill-color: white;
+    transition: background-color 9999s;
+}
+
+/* Responsive */
+@media(max-width:768px){
+
+    .glass-card{
+        padding:25px;
+    }
+
+    .form-control,
+    .form-select{
+        height:50px;
+    }
+
+    .form-side h2{
+        font-size:1.6rem;
+    }
+}

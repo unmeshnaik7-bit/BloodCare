@@ -1,0 +1,103 @@
+<div class="container py-5">
+
+  <div class="profile-card">
+
+    <!-- ================= HEADER ================= -->
+
+    <div class="profile-header">
+
+      <img
+        [src]="getProfileImage()"
+        class="profile-img"
+        alt="Profile Image">
+
+      <h2>{{ donor.name }}</h2>
+
+      <span class="blood-badge">
+        🩸 {{ donor.bloodGroup }}
+      </span>
+
+      <div class="upload-section">
+
+        <input
+          type="file"
+          id="profileImage"
+          accept="image/*"
+          hidden
+          (change)="onFileSelected($event)">
+
+        <label
+          for="profileImage"
+          class="btn btn-light choose-btn">
+
+          📁 Choose Image
+
+        </label>
+
+        <button
+          class="btn btn-success upload-btn"
+          (click)="uploadImage()">
+
+          ⬆ Upload Image
+
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- ================= BODY ================= -->
+
+    <div class="profile-body">
+
+      <h4 class="section-title">
+        Personal Information
+      </h4>
+
+      <div class="info-grid">
+
+        <div class="info-card">
+          <label>Name</label>
+          <p>{{ donor.name }}</p>
+        </div>
+
+        <div class="info-card">
+          <label>Email</label>
+          <p>{{ donor.email }}</p>
+        </div>
+
+        <div class="info-card">
+          <label>Phone</label>
+          <p>{{ donor.phone }}</p>
+        </div>
+
+        <div class="info-card">
+          <label>Age</label>
+          <p>{{ donor.age }}</p>
+        </div>
+
+        <div class="info-card">
+          <label>City</label>
+          <p>{{ donor.city }}</p>
+        </div>
+
+        <div class="info-card">
+          <label>Availability</label>
+
+          <span
+            class="status-badge"
+            [ngClass]="donor.available ? 'available' : 'not-available'">
+
+            {{ donor.available ? 'Available' : 'Not Available' }}
+
+          </span>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

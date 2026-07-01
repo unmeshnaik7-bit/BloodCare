@@ -1,0 +1,109 @@
+<header class="navbar-container sticky-top bg-white border-bottom shadow-sm">
+  <div class="container-fluid px-4 px-lg-5">
+    <div class="d-flex align-items-center justify-content-between h-72">
+      
+      <a class="navbar-brand d-flex align-items-center gap-2 m-0" routerLink="/home">
+        <div class="logo-icon-wrapper">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" class="text-blood">
+            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+          </svg>
+        </div>
+        <span class="brand-text fw-bold text-dark fs-4">Blood<span class="text-blood">Care</span></span>
+      </a>
+
+      <nav class="d-none d-xl-flex align-items-center gap-1 main-nav">
+        <a class="nav-link-custom" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+        <a class="nav-link-custom" routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+        <a class="nav-link-custom" routerLink="/find-donor" routerLinkActive="active">Find Donors</a>
+        <a class="nav-link-custom" routerLink="/view-requests" routerLinkActive="active">Blood Requests</a>
+        <a class="nav-link-custom" routerLink="/my-requests" routerLinkActive="active">My Requests</a>
+        <a class="nav-link-custom" routerLink="/notification" routerLinkActive="active">Notifications</a>
+        <a class="nav-link-custom" routerLink="/about" routerLinkActive="active">About Us</a>
+        <a class="nav-link-custom" routerLink="/contact" routerLinkActive="active">Contact Us</a>
+      </nav>
+
+      <div class="d-none d-xl-flex align-items-center gap-3">
+        <ng-container *ngIf="!isLoggedIn">
+          <a class="btn btn-login font-medium" routerLink="/login">Login</a>
+          <a class="btn btn-register font-medium shadow-sm" routerLink="/register">Register</a>
+        </ng-container>
+
+        <ng-container *ngIf="isLoggedIn">
+          <div class="dropdown">
+            <button class="btn profile-dropdown-btn d-flex align-items-center gap-2 border-0 bg-transparent" type="button" id="profileMenu" data-bs-toggle="dropdown" aria-expanded="false">
+              <img [src]="profileImageUrl" alt="User Profile" class="avatar shadow-sm">
+              <span class="fw-medium text-dark d-none d-xxl-inline">{{donorName}}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end border-0 custom-dropdown-menu shadow animate slideIn" aria-labelledby="profileMenu">
+              <li><a class="dropdown-item" routerLink="/profile">My Profile</a></li>
+              <li><a class="dropdown-item" routerLink="/request-blood">Request blood</a></li>
+  
+              <li><a class="dropdown-item" routerLink="/accepted-requests">Accepted request</a></li>
+              
+              <li><a class="dropdown-item" routerLink="/settings">Settings</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><button class="dropdown-item text-danger fw-medium" (click)="logout()">Logout</button></li>
+            </ul>
+          </div>
+        </ng-container>
+      </div>
+
+      <button class="d-xl-none btn btn-icon menu-toggle" type="button" (click)="toggleSidebar()" aria-label="Toggle menu">
+        <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-menu text-dark">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+    </div>
+  </div>
+</header>
+
+<div class="sidebar-backdrop" [class.show]="isSidebarOpen" (click)="closeSidebar()"></div>
+
+<aside class="mobile-sidebar bg-white shadow-lg" [class.open]="isSidebarOpen">
+  <div class="sidebar-header d-flex align-items-center justify-content-between p-4 border-bottom">
+    <a class="navbar-brand d-flex align-items-center gap-2 m-0" routerLink="/home" (click)="closeSidebar()">
+      <div class="logo-icon-wrapper">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor" class="text-blood">
+          <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+        </svg>
+      </div>
+      <span class="brand-text fw-bold text-dark fs-5">Blood<span class="text-blood">Care</span></span>
+    </a>
+    <button class="btn btn-close btn-close-custom" type="button" (click)="closeSidebar()" aria-label="Close menu"></button>
+  </div>
+
+  <div class="sidebar-body p-4 d-flex flex-column justify-content-between">
+    <nav class="d-flex flex-column gap-2 mobile-nav">
+      <a class="sidebar-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" (click)="closeSidebar()">Home</a>
+      <a class="sidebar-link" routerLink="/dashboard" routerLinkActive="active" (click)="closeSidebar()">Dashboard</a>
+      <a class="sidebar-link" routerLink="/find-donor" routerLinkActive="active" (click)="closeSidebar()">Find Donors</a>
+      <a class="sidebar-link" routerLink="/request-blood" routerLinkActive="active" (click)="closeSidebar()">Blood Requests</a>
+      <a class="sidebar-link" routerLink="/accepted-requests" routerLinkActive="active" (click)="closeSidebar()">Accepted-requests</a>
+      <a class="sidebar-link" routerLink="/my-requests" routerLinkActive="active" (click)="closeSidebar()">My Requests</a>
+      <a class="sidebar-link" routerLink="/notification" routerLinkActive="active" (click)="closeSidebar()">Notifications</a>
+    </nav>
+
+    <div class="sidebar-footer border-top pt-4">
+      <div *ngIf="isLoggedIn" class="d-flex flex-column gap-2">
+        <div class="d-flex align-items-center gap-3 mb-3 px-2">
+          <img [src]="profileImageUrl" alt="User Profile" class="avatar-lg shadow-sm">
+          <div>
+            <h6 class="m-0 fw-bold text-dark">{{donorName}}</h6>
+            <span class="text-muted small">{{bloodGroup}}</span>
+          </div>
+        </div>
+        <a class="sidebar-link" routerLink="/profile" routerLinkActive="active" (click)="closeSidebar()">Profile</a>
+        <a class="sidebar-link" routerLink="/settings" routerLinkActive="active" (click)="closeSidebar()">Settings</a>
+        <button class="btn btn-register w-100 mt-2 fw-medium" (click)="logoutMobile()">Logout</button>
+      </div>
+
+      <div *ngIf="!isLoggedIn" class="d-flex flex-column gap-2">
+        <a class="btn btn-login w-100 fw-medium" routerLink="/login" (click)="closeSidebar()">Login</a>
+        <a class="btn btn-register w-100 fw-medium" routerLink="/register" (click)="closeSidebar()">Register</a>
+      </div>
+    </div>
+  </div>
+</aside>

@@ -1,0 +1,241 @@
+<div class="container main-container">
+
+  <div class="glass-card">
+
+    <div class="form-side">
+
+      <div class="text-center mb-4">
+        <i class="fa-solid fa-droplet text-danger fs-1"></i>
+        <h2 class="mt-2 fw-bold">BloodCare Registration</h2>
+        <p class="text-muted">
+          Join our donor network and help save lives.
+        </p>
+      </div>
+
+      <form
+        [formGroup]="donorForm"
+        (ngSubmit)="onSubmit()">
+
+        <div class="row g-3">
+
+          <!-- Name -->
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Full Name"
+              formControlName="name">
+          </div>
+
+          <!-- Gender -->
+          <div class="col-md-6">
+            <select
+              class="form-select"
+              formControlName="gender">
+
+              <option value="">Select Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+
+            </select>
+          </div>
+
+          <!-- DOB -->
+          <div class="col-md-4">
+            <input
+              type="date"
+              class="form-control"
+              formControlName="date_of_birth"
+              (change)="calculateAge($event)">
+          </div>
+
+          <!-- Age -->
+          <div class="col-md-4">
+            <input
+              type="number"
+              class="form-control"
+              [value]="age"
+              readonly
+              placeholder="Age">
+          </div>
+
+          <!-- Blood Group -->
+          <div class="col-md-4">
+            <select
+              class="form-select"
+              formControlName="bloodGroup">
+
+              <option value="">Blood Group</option>
+              <option>A+</option>
+              <option>A-</option>
+              <option>B+</option>
+              <option>B-</option>
+              <option>AB+</option>
+              <option>AB-</option>
+              <option>O+</option>
+              <option>O-</option>
+
+            </select>
+          </div>
+
+          <!-- Phone -->
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Mobile Number"
+              formControlName="phone">
+          </div>
+
+        
+
+          <!-- Email -->
+          <div class="col-md-12">
+            <input
+              type="email"
+              class="form-control"
+              placeholder="Email Address"
+              formControlName="email">
+          </div>
+
+          <!-- State -->
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="State"
+              formControlName="state">
+          </div>
+
+          <!-- District -->
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="District"
+              formControlName="district">
+          </div>
+
+          <!-- City -->
+          <div class="col-md-4">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="City"
+              formControlName="city">
+          </div>
+
+     
+          <!-- Pincode -->
+          <div class="col-md-6">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Pincode"
+              formControlName="pincode">
+          </div>
+
+          <!-- Weight -->
+          <div class="col-md-6">
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Weight (Kg)"
+              formControlName="weight">
+          </div>
+
+        
+
+          <!-- Availability -->
+          <div class="col-md-6">
+            <select
+              class="form-select"
+              formControlName="available">
+
+              <option [ngValue]="true">
+                Available
+              </option>
+
+              <option [ngValue]="false">
+                Unavailable
+              </option>
+
+            </select>
+          </div>
+
+          <!-- Password -->
+          <div class="col-md-6">
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Password"
+              formControlName="password">
+          </div>
+
+          <!-- Confirm Password -->
+          <div class="col-md-6">
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Confirm Password"
+              formControlName="cmpassword">
+          </div>
+
+          <!-- Terms -->
+          <div class="col-12">
+
+            <div class="form-check">
+
+              <input
+                class="form-check-input"
+                type="checkbox"
+                id="terms">
+
+              <label
+                class="form-check-label"
+                for="terms">
+
+                I agree to donate blood when eligible.
+
+              </label>
+
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Submit Button -->
+        <button
+          class="btn btn-submit w-100 mt-4"
+          type="submit">
+
+          Complete Registration
+
+        </button>
+
+        <!-- Login Link -->
+        <div class="text-center mt-3">
+
+          <span  style="color: #e2e8f0;">
+            Already have an account?
+          </span>
+
+          <a
+            routerLink="/login"
+            class="text-danger fw-bold text-decoration-none ms-1">
+
+            Login Here
+
+          </a>
+
+        </div>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</div>

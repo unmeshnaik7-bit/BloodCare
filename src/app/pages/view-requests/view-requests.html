@@ -1,0 +1,61 @@
+<div class="requests-container">
+
+  <h1 class="page-title">
+    Blood Requests
+  </h1>
+
+  <div class="requests-card">
+
+    <table class="requests-table">
+
+      <thead>
+        <tr>
+          <th>Patient</th>
+          <th>Blood Group</th>
+          <th>Units</th>
+          <th>Hospital</th>
+          <th>City</th>
+          <th>Urgency</th>
+        </tr>
+      </thead>
+
+      <tbody>
+
+        @for (request of requests; track request) {
+          <tr>
+
+            <td>{{ request.patientName }}</td>
+
+            <td>
+              <span class="blood-badge">
+                {{ request.bloodGroup }}
+              </span>
+            </td>
+
+            <td>{{ request.unitsNeeded }}</td>
+
+            <td>{{ request.hospitalName }}</td>
+
+            <td>{{ request.city }}</td>
+
+            <td>
+              <span
+                [class.normal]="request.urgency=='Normal'"
+                [class.urgent]="request.urgency=='Urgent'"
+                [class.emergency]="request.urgency=='Emergency'">
+
+                {{ request.urgency }}
+
+              </span>
+            </td>
+
+          </tr>
+        }
+
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

@@ -1,0 +1,145 @@
+.requests-container {
+  padding: 30px;
+  background: #f5f7fb;
+  min-height: 100vh;
+}
+
+.page-header {
+  margin-bottom: 25px;
+}
+
+.page-header h1 {
+  font-size: 34px;
+  font-weight: 700;
+  color: #222;
+}
+
+.page-header p {
+  color: #666;
+  margin-top: 5px;
+}
+
+.stats-card {
+  background: linear-gradient(135deg, #dc3545, #ff6b6b);
+  color: white;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);
+}
+
+.stats-card h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.stats-card span {
+  font-size: 36px;
+  font-weight: bold;
+}
+
+.request-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(350px,1fr));
+  gap: 20px;
+}
+
+.request-card {
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.request-card:hover {
+  transform: translateY(-6px);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.blood-badge {
+  background: #dc3545;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.request-id {
+  color: #888;
+  font-size: 14px;
+}
+
+.request-card h3 {
+  margin: 18px 0;
+  color: #222;
+}
+
+.info p {
+  margin: 10px 0;
+  color: #555;
+}
+
+.card-footer {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+}
+
+.edit-btn,
+.delete-btn {
+  flex: 1;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.edit-btn {
+  background: #0d6efd;
+  color: white;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.edit-btn:hover {
+  opacity: 0.9;
+}
+
+.delete-btn:hover {
+  opacity: 0.9;
+}
+
+.complete-btn {
+  background: #198754;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.complete-btn:hover {
+  opacity: 0.9;
+}
+
+.status-pending {
+  color: orange;
+}
+
+.status-accepted {
+  color: green;
+}
+
+.status-completed {
+  color: blue;
+}

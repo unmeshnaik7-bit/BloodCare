@@ -1,0 +1,164 @@
+<div class="dashboard-container">
+
+  <div class="sidebar">
+
+    <div class="profile-section">
+      <div class="avatar">
+        {{ donor.name?.charAt(0) }}
+      </div>
+
+      <h2>{{ donor.name }}</h2>
+
+      <div class="blood-group">
+        <i class="fa-solid fa-droplet" style="font-size: 24px; color: #fff;"></i>{{ donor.bloodGroup }}
+      </div>
+
+      <span class="status">
+        {{ donor.available ? 'Available' : 'Unavailable' }}
+      </span>
+    </div>
+
+    <div class="sidebar-actions">
+      <button class="action-btn">
+        <i class="fa-solid fa-user-pen"></i>
+        Edit Profile
+      </button>
+
+      <button class="action-btn">
+        <i class="fa-solid fa-arrows-rotate"></i>
+        Change Status
+      </button>
+
+      <button class="action-btn logout-btn" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket"></i>
+        Logout
+      </button>
+    </div>
+
+  </div>
+
+  <div class="main-content">
+
+    <div class="welcome-card">
+      <div>
+        <h1>Welcome Back 👋</h1>
+        <p>Thank you for saving lives through blood donation.</p>
+
+        <div class="notification-section">
+          <h3>🔔 Recent Notifications</h3>
+
+          <div *ngIf="notifications.length === 0">
+            <p style="color: #64748b; font-style: italic;">No notifications yet.</p>
+          </div>
+
+          <div class="notification-card" *ngFor="let item of notifications">
+            <p>{{ item.message }}</p>
+
+            <button
+              class="btn btn-danger btn-sm mt-2"
+              (click)="deleteNotification(item.id)">Delete
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button class="donate-btn">
+        Donate Now
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-card">
+        <i class="fa-solid fa-heart-circle-check"></i>
+        <h3>8</h3>
+        <p>Total Donations</p>
+      </div>
+
+      <div class="stat-card">
+        <i class="fa-solid fa-user-group"></i>
+        <h3>24</h3>
+        <p>Lives Saved</p>
+      </div>
+
+      <div class="stat-card">
+        <i class="fa-solid fa-hand-holding-medical"></i>
+        <h3>5</h3>
+        <p>Requests Nearby</p>
+      </div>
+
+      <div class="quick-actions">
+        <button class="action-card" routerLink="/my-requests">
+          <i class="fa-solid fa-file-medical"></i>
+          <span>My Requests</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <h2>Personal Information</h2>
+
+      <div class="info-grid">
+        <div>
+          <label>Name</label>
+          <input type="text" [(ngModel)]="donor.name" class="form-input">
+        </div>
+
+        <div>
+          <label>Email</label>
+          <input type="email" [(ngModel)]="donor.email" class="form-input">
+        </div>
+
+        <div>
+          <label>Phone</label>
+          <input type="text" [(ngModel)]="donor.phone" class="form-input">
+        </div>
+
+        <div>
+          <label>City</label>
+          <input type="text" [(ngModel)]="donor.city" class="form-input">
+        </div>
+
+        <div>
+          <label>Age</label>
+          <input type="number" [(ngModel)]="donor.age" class="form-input">
+        </div>
+
+        <div>
+          <label>Weight</label>
+          <input type="number" [(ngModel)]="donor.weight" class="form-input">
+        </div>
+      </div>
+
+      <button class="update-btn" (click)="updateProfile()">
+        Update Profile
+      </button>
+    </div>
+
+    <div class="requests-card">
+      <h2>Dashboard Statistics</h2>
+
+      <div class="stats-container">
+        <div class="stat-card">
+          <h3>Total Requests</h3>
+          <h2>{{ totalRequests }}</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Pending</h3>
+          <h2>{{ pendingRequests }}</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Accepted</h3>
+          <h2>{{ acceptedRequests }}</h2>
+        </div>
+
+        <div class="stat-card">
+          <h3>Completed</h3>
+          <h2>{{ completedRequests }}</h2>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

@@ -1,0 +1,434 @@
+/* Dashboard Base Layout */
+.dashboard-container {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc; /* Softer, premium light background */
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Sidebar - Modernized Crimson Gradient */
+.sidebar {
+  width: 300px;
+  background: linear-gradient(185deg, #ff3b53 0%, #be123c 100%);
+  color: white;
+  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 0 24px rgba(190, 18, 60, 0.15);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+
+.profile-section {
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  padding-bottom: 30px;
+}
+
+.avatar {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: white;
+  color: #e11d48;
+  font-size: 44px;
+  font-weight: 800;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.05);
+}
+
+.profile-section h2 {
+  font-size: 22px;
+  font-weight: 600;
+  margin-top: 15px;
+  letter-spacing: -0.5px;
+}
+
+.blood-group {
+  font-size: 38px;
+  font-weight: 800;
+  margin: 12px 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Status Pill Badge */
+.status {
+  background: #22c55e;
+  padding: 8px 20px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+}
+
+/* Sidebar Action Buttons */
+.sidebar-actions {
+  margin-top: 35px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.action-btn {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.action-btn i {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.action-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateX(4px);
+}
+
+.logout-btn {
+  background: #3e4146cf;
+  color: white;
+  margin-top: auto; /* Pushes logout to bottom */
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.756);
+}
+
+.logout-btn:hover {
+  background:  #3e4146;
+  color: #f87171;
+}
+
+/* Main Content Workspace */
+.main-content {
+  flex: 1;
+  padding: 40px;
+  overflow-y: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Welcome Card Block */
+.welcome-card {
+  background: rgba(234, 183, 183, 0.217);
+  padding: 35px;
+  border-radius: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
+  border: 1px solid #f1f5f9;
+}
+
+.welcome-card h1 {
+  font-size: 28px;
+  color: #0f172a;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.welcome-card p {
+  color: #64748b;
+  font-size: 15px;
+}
+
+.donate-btn {
+  background: #23222283;
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15);
+}
+
+.donate-btn:hover {
+  background: #e11d47ee;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(3, 48, 197, 0.783);
+}
+
+/* Impact KPI Stat Grid */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 30px;
+}
+
+.stat-card {
+  background: rgba(169, 246, 170, 0.452);
+  border-radius: 24px;
+  padding: 30px 24px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+  border: 1px solid #f1f5f9;
+  transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+}
+
+.stat-card i {
+  font-size: 38px;
+  color: #e11d48;
+  background: #fff1f2;
+  padding: 0px ;
+  border-radius: 16px;
+  display: inline-block;
+  margin-bottom: 15px;
+}
+
+.stat-card h3 {
+  font-size: 32px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.stat-card p {
+  color: #64748b;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Quick Actions Button */
+.quick-actions {
+  grid-column: 1 / -1;
+}
+
+.action-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: white;
+  border: 2px dashed #fda4af;
+  border-radius: 18px;
+  padding: 20px;
+  font-weight: 600;
+  font-size: 16px;
+  color: #0f172a;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.action-card i {
+  font-size: 20px;
+  color: #e11d48;
+}
+
+.action-card:hover {
+  background: #fff1f2;
+  border-color: #e11d48;
+  color: #e11d48;
+}
+
+/* Content Panel Wrapper Cards */
+.info-card,
+.requests-card {
+  background: white;
+  border-radius: 24px;
+  padding: 35px;
+  margin-top: 30px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+  border: 1px solid #f1f5f9;
+}
+
+.info-card h2,
+.requests-card h2 {
+  font-size: 20px;
+  color: #0f172a;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+/* Input Fields Grid & Forms */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.info-grid label {
+  color: #475569;
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  outline: none;
+  font-size: 15px;
+  color: #0f172a;
+  background-color: #f8fafc;
+  transition: all 0.2s ease;
+}
+
+.form-input:focus {
+  border-color: #2a1de1;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(107, 29, 225, 0.1);
+}
+
+.update-btn {
+  margin-top: 30px;
+  padding: 14px 30px;
+  background: #e11d48;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.2);
+}
+
+.update-btn:hover {
+  background: #be123c;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(225, 29, 72, 0.3);
+}
+
+/* Dashboard Bottom Summary Cards Tracking */
+.stats-container {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 20px 0 0 0;
+}
+
+.stats-container .stat-card {
+  flex: 1;
+  min-width: 200px;
+  padding: 24px;
+  border-radius: 18px;
+  background: #f8fafc;
+  box-shadow: none;
+  border: 1px solid #e2e8f0;
+}
+
+.stats-container .stat-card:hover {
+  transform: translateY(-4px);
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.04);
+}
+
+.stats-container .stat-card h3 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background: none;
+  padding: 0;
+}
+
+.stats-container .stat-card h2 {
+  font-size: 36px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Inline Notification Container Elements */
+.notification-section {
+  margin-top: 25px;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 20px;
+}
+
+.notification-section h3 {
+  font-size: 15px;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 15px;
+}
+
+.notification-card {
+  background: #f0f4ea;
+  border-left: 8px solid #18f005;
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 8px rgba(225, 29, 72, 0.04);
+}
+
+.notification-card p {
+  margin: 0;
+  font-size: 14px;
+  color: #0b5102;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+/* Responsive Adaptive Viewports Media Breaks */
+@media(max-width: 992px) {
+  .dashboard-container {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: relative;
+    padding: 30px 20px;
+  }
+
+  .main-content {
+    padding: 24px;
+  }
+
+  .stats-grid,
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .welcome-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  
+  .donate-btn {
+    width: 100%;
+    text-align: center;
+  }
+}

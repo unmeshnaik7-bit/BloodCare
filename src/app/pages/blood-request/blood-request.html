@@ -1,0 +1,134 @@
+<div class="request-container">
+
+  <div class="request-card">
+
+    <h2>🩸 Blood Request Form</h2>
+    <p class="subtitle">Fill the details to request blood during an emergency</p>
+
+    <form>
+
+      <div class="form-group">
+        <label>Patient Name</label>
+        <input
+          type="text"
+          name="patientName"
+          [(ngModel)]="patientName"
+          placeholder="Enter patient name">
+      </div>
+
+      <div class="row">
+
+        <div class="form-group">
+          <label>Blood Group</label>
+          <select
+            name="bloodGroup"
+            [(ngModel)]="bloodGroup">
+
+            <option value="">Select</option>
+            <option>A+</option>
+            <option>A-</option>
+            <option>B+</option>
+            <option>B-</option>
+            <option>AB+</option>
+            <option>AB-</option>
+            <option>O+</option>
+            <option>O-</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Units Needed</label>
+          <input
+            type="number"
+            name="unitsNeeded"
+            [(ngModel)]="unitsNeeded"
+            placeholder="Units">
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label>Hospital Name</label>
+        <input
+          type="text"
+          name="hospitalName"
+          [(ngModel)]="hospitalName"
+          placeholder="Hospital Name">
+      </div>
+
+      <div class="row">
+
+        <div class="form-group">
+          <label>City</label>
+          <input
+            type="text"
+            name="city"
+            [(ngModel)]="city"
+            placeholder="City">
+        </div>
+
+        <div class="form-group">
+          <label>Pincode</label>
+          <input
+            type="text"
+            name="pincode"
+            [(ngModel)]="pincode"
+            placeholder="Pincode">
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label>Contact Person</label>
+        <input
+          type="text"
+          name="contactPersonName"
+          [(ngModel)]="contactPersonName"
+          placeholder="Contact Person Name">
+      </div>
+
+      <div class="row">
+
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input
+            type="tel"
+            name="contactNumber"
+            [(ngModel)]="contactNumber"
+            placeholder="9876543210">
+        </div>
+
+        <div class="form-group">
+          <label>Alternate Number</label>
+          <input
+            type="tel"
+            name="alternateNumber"
+            [(ngModel)]="alternateNumber"
+            placeholder="Optional">
+        </div>
+
+      </div>
+
+      <div class="form-group">
+        <label>Medical Condition</label>
+        <textarea
+          rows="4"
+          name="medicalCondition"
+          [(ngModel)]="medicalCondition"
+          placeholder="Briefly describe medical condition"></textarea>
+      </div>
+
+      <button
+        type="button"
+        class="submit-btn"
+        (click)="submitRequest()">
+
+        Submit Blood Request
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

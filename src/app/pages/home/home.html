@@ -1,0 +1,235 @@
+<div class="home-page">
+
+    <header>
+       
+    </header>
+       <section class="notification-bar">
+    <div class="container notification-content">
+        <div class="notification-left">
+            <i class="fas fa-bell"></i>
+            <span>
+                Emergency Request: O- Blood required at AIIMS Bhubaneswar. 2 units needed urgently.
+            </span>
+        </div>
+
+        <button class="respond-btn">
+            Respond Now
+        </button>
+    </div>
+</section>
+
+    <!-- FIXED HERO SECTION MATCHING SCREENSHOT 2026-06-01 115058.PNG -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="hero-tag">Every Drop Counts</span>
+                <h2>Donate Blood,<br><span>Save Lives.</span></h2>
+                <p>Your small act of kindness can bring hope to someone in need. Be a regional savior, register your donor baseline metrics today.</p>
+                <div class="hero-btns">
+                    <!-- <a routerLink="/request-blood" class="btn btn-fill">Request Blood</a>
+                    <a routerLink="/find-donor" class="btn btn-outline">Find Donor</a> -->
+
+                    <a href="request-blood" class="btn btn-fill">Request Blood</a>
+                    <a href="matching-requests" class="btn btn-outline">matching requests</a>
+                </div>
+            </div>
+            
+
+
+
+
+           <div class="hero-graphic-side">
+    <div class="lifeline-animation-wrapper">
+        <!-- Background Radial Pulse Graphic -->
+        <div class="radar-glow"></div>
+        
+        <!-- Main Monitor Circle -->
+        <div class="monitor-circle">
+            <!-- Grid Lines Background Effect -->
+            <div class="monitor-grid"></div>
+            
+            <!-- Animated Lifeline (ECG) Pulse Path -->
+            <svg class="ecg-line-svg" viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M0,50 L60,50 L70,30 L80,70 L90,10 L100,90 L110,45 L120,55 L130,50 L200,50" />
+            </svg>
+            
+            <!-- Center Glowing Blood Drop Icon -->
+            <div class="center-droplet">
+                <i class="fa-solid fa-droplet"></i>
+            </div>
+        </div>
+
+        <!-- Verified Checkmark Badge Overlay -->
+        <div class="verified-badge">
+            <div class="verified-badge-inner">
+                <i class="fa-solid fa-check"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+        </div>
+    </section>
+
+    <!-- YOUR ACTIVE REQUESTS SLIDER BAR -->
+    <section class="request-slider-section">
+        <div class="container">
+            <div class="flex-header" style="margin-bottom: 16px;">
+                <div class="section-title-block" style="margin-bottom: 0;">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <h3>Your Active Requests</h3>
+                </div>
+                <a href="dashboard" class="view-all">Go to Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+                
+            </div>
+            
+            <div class="slider-wrapper">
+                <button class="slider-btn prev" (click)="scrollSlider(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+                
+                <div class="slider-track" id="requestSlider">
+                    <!-- Slide 1 -->
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <span class="patient-name">Ramesh Sharma (Self)</span>
+                            <span class="status-badge pending">Pending Approval</span>
+                        </div>
+                        <div class="slide-body">
+                            <div>
+                                <div class="info-item"><i class="fa-solid fa-hospital"></i> Apex Trauma Centre</div>
+                                <div class="info-item"><i class="fa-solid fa-location-dot"></i> New Delhi</div>
+                            </div>
+                            <div class="req-blood-badge">O+</div>
+                        </div>
+                        <div class="slide-footer">
+                            <span class="match-count"><i class="fa-solid fa-users"></i> 14 Matches Found</span>
+                            <a href="viwe-requests" class="btn-track">Track</a>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="slide-card" style="border-left-color: #28c76f;">
+                        <div class="slide-header">
+                            <span class="patient-name">Kiran Verma (Mother)</span>
+                            <span class="status-badge approved">Verified & Live</span>
+                        </div>
+                        <div class="slide-body">
+                            <div>
+                                <div class="info-item"><i class="fa-solid fa-hospital"></i> Max Healthcare</div>
+                                <div class="info-item"><i class="fa-solid fa-location-dot"></i> Saket, Delhi</div>
+                            </div>
+                            <div class="req-blood-badge">A-</div>
+                        </div>
+                        <div class="slide-footer">
+                            <span class="match-count" style="color: #ff9f43;"><i class="fa-solid fa-truck-droplet"></i> Donor On The Way</span>
+                            <a href="ViewMatches.html" class="btn-track">Track</a>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="slide-card">
+                        <div class="slide-header">
+                            <span class="patient-name">Suresh Patel (Uncle)</span>
+                            <span class="status-badge pending">Pending Approval</span>
+                        </div>
+                        <div class="slide-body">
+                            <div>
+                                <div class="info-item"><i class="fa-solid fa-hospital"></i> Fortis Hospital</div>
+                                <div class="info-item"><i class="fa-solid fa-location-dot"></i> Noida</div>
+                            </div>
+                            <div class="req-blood-badge">B+</div>
+                        </div>
+                        <div class="slide-footer">
+                            <span class="match-count"><i class="fa-solid fa-users"></i> 3 Matches Found</span>
+                            <a href="ViewMatches.html" class="btn-track">Track</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="slider-btn next" (click)="scrollSlider(1)"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Blood Group Availability Grid -->
+        <section class="section-margin">
+            <div class="section-title-block">
+                <i class="fa-solid fa-droplet"></i>
+                <h3>Blood Group Availability</h3>
+            </div>
+            <div class="grid-6">
+                <div class="blood-card">
+                    <div class="drop-icon"><i class="fa-solid fa-droplet"></i><span class="drop-text">A+</span></div>
+                    <div class="blood-info"><h4>A+</h4><p>120 Donors</p><span>Available</span></div>
+                </div>
+                <div class="blood-card">
+                    <div class="drop-icon"><i class="fa-solid fa-droplet"></i><span class="drop-text">B+</span></div>
+                    <div class="blood-info"><h4>B+</h4><p>95 Donors</p><span>Available</span></div>
+                </div>
+                <div class="blood-card">
+                    <div class="drop-icon"><i class="fa-solid fa-droplet"></i><span class="drop-text">O+</span></div>
+                    <div class="blood-info"><h4>O+</h4><p>185 Donors</p><span>Available</span></div>
+                </div>
+                <div class="blood-card">
+                    <div class="drop-icon"><i class="fa-solid fa-droplet"></i><span class="drop-text" style="font-size:10px;">AB+</span></div>
+                    <div class="blood-info"><h4>AB+</h4><p>60 Donors</p><span>Available</span></div>
+                </div>
+                <div class="blood-card">
+                    <div class="drop-icon"><i class="fa-solid fa-droplet"></i><span class="drop-text">A-</span></div>
+                    <div class="blood-info"><h4>A-</h4><p>45 Donors</p><span>Available</span></div>
+                </div>
+                <div class="blood-card">
+                    <div class="drop-icon"><i class="fa-solid fa-droplet"></i><span class="drop-text">O-</span></div>
+                    <div class="blood-info"><h4>O-</h4><p>30 Donors</p><span>Available</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Emergency & Top Donors Layout Split -->
+        <section class="section-margin split-grid">
+            <div>
+                <div class="flex-header">
+                    <div class="section-title-block" style="margin-bottom:0;"><i class="fa-solid fa-bell"></i><h3>Emergency Blood Requests</h3></div>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr><th>Patient Name</th><th>Blood Group</th><th>Hospital</th><th>Location</th><th>Contact</th><th>Time</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Rahul Sharma</td><td><span class="badge-blood">O+</span></td><td>City Hospital</td><td>Mumbai</td><td>9876543210</td><td class="time-alert">10 min ago</td></tr>
+                            <tr><td>Neha Verma</td><td><span class="badge-blood">A-</span></td><td>Life Care Hospital</td><td>Delhi</td><td>9876501234</td><td class="time-alert">20 min ago</td></tr>
+                            <tr><td>Amit Patel</td><td><span class="badge-blood">B+</span></td><td>Sunrise Hospital</td><td>Jaipur</td><td>8765432109</td><td class="time-alert">35 min ago</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div>
+                <div class="flex-header">
+                    <div class="section-title-block" style="margin-bottom:0;"><i class="fa-solid fa-heart"></i><h3>Top Donors</h3></div>
+                    <a href="#" class="view-all">View All</a>
+                </div>
+                <div class="donor-row">
+                    <div class="donor-card"><div class="avatar"><i class="fa-solid fa-user"></i></div><div><h4>Rohit Kumar</h4><p class="loc">Mumbai</p></div><p class="blood-type">O+</p></div>
+                    <div class="donor-card"><div class="avatar"><i class="fa-solid fa-user"></i></div><div><h4>Sneha Gupta</h4><p class="loc">Delhi</p></div><p class="blood-type">A+</p></div>
+                    <div class="donor-card"><div class="avatar"><i class="fa-solid fa-user"></i></div><div><h4>Vikas Singh</h4><p class="loc">Jaipur</p></div><p class="blood-type">B+</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Counter -->
+        <section class="section-margin stats-bar">
+            <div class="stat-item"><div class="stat-icon"><i class="fa-solid fa-users"></i></div><div class="stat-info"><h4>1250+</h4><p>Total Donors</p></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fa-solid fa-tint"></i></div><div class="stat-info"><h4>850+</h4><p>Blood Requests</p></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fa-solid fa-box-tissue"></i></div><div class="stat-info"><h4>3200+</h4><p>Units Donated</p></div></div>
+            <div class="stat-item"><div class="stat-icon"><i class="fa-solid fa-hand-holding-heart"></i></div><div class="stat-info"><h4>2500+</h4><p>Lives Saved</p></div></div>
+        </section>
+    </div>
+    <app-footer></app-footer>
+</div>
