@@ -1,60 +1,253 @@
-<!-- <h2>Total Requests: {{ requests.length }}</h2>
+<div class="dashboard-wrapper">
+  
+  <div class="emergency-hero-banner">
+    <div class="hero-content-group">
+      <h2 class="hero-main-title">
+        <span class="blood-drop-pulse">🩸</span> Matching Blood Requests
+      </h2>
+      <p class="hero-subtitle">
+        These emergency blood requests match your profiles. Your quick response can help save a life.
+      </p>
+    </div>
 
-<pre>{{ requests | json }}</pre> -->
-
-
-<div class="container mt-4">
-
-  <h2>Matching Blood Requests</h2>
-
-  <div *ngIf="requests.length === 0">
-    <p>No matching requests found.</p>
+    <div class="hero-metrics-grid">
+      <div class="metric-strip-card border-accent-red">
+        <span class="metric-strip-label">Total Matching</span>
+        <strong class="metric-strip-value">{{ requests.length }} Requests</strong>
+      </div>
+      <div class="metric-strip-card border-accent-orange">
+        <span class="metric-strip-label">Pending Review</span>
+        <strong class="metric-strip-value">Active Pool</strong>
+      </div>
+      <div class="metric-strip-card border-accent-green">
+        <span class="metric-strip-label">Accepted Today</span>
+        <strong class="metric-strip-value">Synchronized</strong>
+      </div>
+      <div class="metric-strip-card border-accent-blue">
+        <span class="metric-strip-label">Emergency Cases</span>
+        <strong class="metric-strip-value text-danger-color">Critical Tier</strong>
+      </div>
+    </div>
   </div>
 
-  <div class="card mb-3" *ngFor="let request of requests">
-
-    <div class="card-body">
-
-      <h5>
-        Patient: {{ request.patientName }}
-      </h5>
-
-      <p>
-        <strong>Blood Group:</strong>
-        {{ request.bloodGroup }}
-      </p>
-
-      <p>
-        <strong>City:</strong>
-        {{ request.city }}
-      </p>
-
-      <p>
-        <strong>Hospital:</strong>
-        {{ request.hospitalName }}
-      </p>
-
-      <p>
-        <strong>Units Needed:</strong>
-        {{ request.unitsNeeded }}
-      </p>
-
-      <p>
-        <strong>Status:</strong>
-
-        <span [class.status-pending]="request.status === 'PENDING'"
-          [class.status-accepted]="request.status === 'ACCEPTED'">
-          {{ request.status }}
-        </span>
-      </p>
-
-      <button class="btn btn-success mt-2" (click)="acceptRequets(request.id)"
-       *ngIf="request.status === 'PENDING'">
-        Accept Request
+  <div class="control-filter-desk">
+    <div class="search-field-container">
+      <i class="fa-solid fa-magnifying-glass search-field-icon"></i>
+      <input type="text" placeholder="Filter by patient name, keyword, or specific diagnosis profile..." class="desk-input-control">
+    </div>
+    <div class="dropdown-filter-cluster">
+      <select class="desk-select-control">
+        <option value="">Blood Group</option>
+        <option value="A+">A+</option>
+        <option value="A-">A-</option>
+        <option value="B+">B+</option>
+        <option value="B-">B-</option>
+        <option value="AB+">AB+</option>
+        <option value="AB-">AB-</option>
+        <option value="O+">O+</option>
+        <option value="O-">O-</option>
+      </select>
+      <select class="desk-select-control">
+        <option value="">Select City</option>
+         <option>Bhubaneswar</option>
+            <option>Cuttack</option>
+            <option>Puri</option>
+            <option>Rourkela</option>
+            <option>Sambalpur</option>
+            <option>Berhampur</option>
+            <option>Balesore</option>
+            <option>Baripada</option>
+            <option>Angul</option>
+            <option>Jharsuguda</option>
+            <option>Jajpur</option>
+            <option>Dhenkanal</option>
+            <option>Keonjhar</option>
+            <option>Koraput</option>
+            <option>Rayagada</option>
+        
+      </select>
+      <select class="desk-select-control">
+        <option value="">Select Hospital</option>
+        <option>AIIMS Bhubaneswar</option>
+          <option>Apollo Hospitals Bhubaneswar</option>
+          <option>SUM Ultimate Medicare</option>
+          <option>Kalinga Institute of Medical Sciences (KIMS)</option>
+          <option>Capital Hospital</option>
+          <option>AMRI Hospitals Bhubaneswar</option>
+          <option>Hi-Tech Medical College & Hospital</option>
+          <option>Kar Clinic & Hospital</option>
+          <option>Care Hospitals Bhubaneswar</option>
+          <option>Sunshine Hospital Bhubaneswar</option>
+      </select>
+      <button class="btn-desk-action-sync" type="button">
+        <i class="fa-solid fa-rotate"></i> Refresh
       </button>
+    </div>
+  </div>
+
+  <div class="workspace-layout-split">
+    
+    <div class="workspace-feed-column">
+      
+      <div class="premium-card empty-registry-card text-center" *ngIf="requests.length === 0">
+        <div class="empty-vector-avatar">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <h3 class="empty-registry-title">No Matching Blood Requests</h3>
+        <p class="empty-registry-message">We'll notify you immediately when someone nearby needs your blood group. Keep your availability profile activated to stay responsive.</p>
+        <button class="btn-desk-action-sync mt-4" type="button">
+          <i class="fa-solid fa-rotate"></i> Check For Requests Again
+        </button>
+      </div>
+
+      <div class="premium-card medical-request-ticket" *ngFor="let request of requests">
+        
+        <div class="ticket-header-row">
+          <div class="patient-profile-identity">
+            <div class="patient-monogram-circle">
+              {{ (request.patientName ? request.patientName.charAt(0) : 'P') }}
+            </div>
+            <div class="patient-meta-text-block">
+              <h4 class="patient-display-name">Patient: {{ request.patientName }}</h4>
+              <div class="ticket-badge-cluster">
+                <span class="clinical-badge-pill tier-critical"><i class="fa-solid fa-fire-flame-curved"></i> Emergency</span>
+                <span class="clinical-badge-pill tier-hospital"><i class="fa-solid fa-hospital"></i> {{ request.hospitalName }}</span>
+                
+                <span class="clinical-badge-pill" 
+                      [class.status-pending]="request.status === 'PENDING'"
+                      [class.status-accepted]="request.status === 'ACCEPTED'">
+                  <i class="fa-solid" [ngClass]="request.status === 'PENDING' ? 'fa-clock' : 'fa-circle-check'"></i>
+                  {{ request.status }}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="blood-type-display-module">
+            <span class="blood-type-alphabetic">{{ request.bloodGroup }}</span>
+            <span class="blood-type-subtext">Blood Type</span>
+          </div>
+        </div>
+
+        <hr class="card-horizontal-divider">
+
+        <div class="ticket-clinical-data-grid">
+          <div class="clinical-data-capsule">
+            <span class="capsule-label"><i class="fa-solid fa-building-medical"></i> Target Hospital Facility</span>
+            <p class="capsule-value-highlight">{{ request.hospitalName }}</p>
+          </div>
+          <div class="clinical-data-capsule">
+            <span class="capsule-label"><i class="fa-solid fa-map-pin"></i> City Region Location</span>
+            <p class="capsule-value-highlight">{{ request.city }}</p>
+          </div>
+          <div class="clinical-data-capsule">
+            <span class="capsule-label"><i class="fa-solid fa-boxes-stacked"></i> Volume Quantities Required</span>
+            <p class="capsule-value-highlight special-numeric-text">{{ request.unitsNeeded }} Bags/Units</p>
+          </div>
+          <div class="clinical-data-capsule">
+            <span class="capsule-label"><i class="fa-solid fa-layer-group"></i> Clinical Urgency Protocol</span>
+            <p class="capsule-value-highlight"><span class="priority-label-indicator priority-high">High Priority</span></p>
+          </div>
+        </div>
+
+        <hr class="card-horizontal-divider">
+
+        <div class="ticket-action-footer-matrix">
+          
+          <button class="btn-action-node accept-action-node" 
+                  (click)="acceptRequets(request.id)"
+                  *ngIf="request.status === 'PENDING'">
+            <i class="fa-solid fa-heart-circle-check"></i> Accept Emergency Request
+          </button>
+          
+          <button class="btn-action-node placeholder-action-node" type="button">
+            <i class="fa-solid fa-phone-volume"></i> Contact Hospital
+          </button>
+          <button class="btn-action-node placeholder-action-node" type="button">
+            <i class="fa-solid fa-compass"></i> View Location
+          </button>
+          <button class="btn-action-node placeholder-action-node" type="button">
+            <i class="fa-solid fa-circle-info"></i> View Details
+          </button>
+        </div>
+
+      </div>
 
     </div>
 
+    <div class="workspace-sidebar-column">
+      
+      <div class="premium-card dashboard-sidebar-panel background-dark-slate">
+        <h4 class="sidebar-panel-title text-white-color"><i class="fa-solid fa-shield-virus"></i> Clinical Emergency Desk</h4>
+        <p class="sidebar-panel-description text-muted-slate">Critical information metrics matching live server pools:</p>
+        <div class="sidebar-stat-entry">
+          <span class="entry-lbl">Avg Response Window</span>
+          <span class="entry-val text-accent-red-color">4.2 Minutes</span>
+        </div>
+        <div class="sidebar-stat-entry">
+          <span class="entry-lbl">Active Logistics Couriers</span>
+          <span class="entry-val">Standby Ready</span>
+        </div>
+      </div>
+
+      <div class="premium-card dashboard-sidebar-panel">
+        <h4 class="sidebar-panel-title"><i class="fa-solid fa-clipboard-list text-primary-color"></i> Donor Guideline Matrix</h4>
+        <ul class="sidebar-compliance-checklist">
+          <li>
+            <div class="checklist-bullet-icon"><i class="fa-solid fa-glass-water"></i></div>
+            <div class="checklist-bullet-content"><strong>Stay Hydrated:</strong> Drink at least 500ml of water or fresh juice prior to arrival.</div>
+          </li>
+          <li>
+            <div class="checklist-bullet-icon"><i class="fa-solid fa-address-card"></i></div>
+            <div class="checklist-bullet-content"><strong>Verification Assets:</strong> Carry valid government photo identification or your Donor ID card.</div>
+          </li>
+          <li>
+            <div class="checklist-bullet-icon"><i class="fa-solid fa-utensils"></i></div>
+            <div class="checklist-bullet-content"><strong>Nutritional Intake:</strong> Consume a healthy, low-fat meal within 4 hours of checking in.</div>
+          </li>
+          <li>
+            <div class="checklist-bullet-icon"><i class="fa-solid fa-clock"></i></div>
+            <div class="checklist-bullet-content"><strong>Punctuality Focus:</strong> Coordinate directly with facility medical units upon acceptance.</div>
+          </li>
+        </ul>
+        <div class="sidebar-emergency-callbox">
+          <span class="callbox-lbl">Emergency Support Hub</span>
+          <a href="tel:18009994444" class="callbox-phone-anchor"><i class="fa-solid fa-headset"></i> 1800-999-4444</a>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="premium-card public-awareness-infographic-banner">
+    <div class="infographic-header-group">
+      <h4 class="infographic-main-title"><i class="fa-solid fa-circle-info text-primary-color"></i> BloodCare Donor Network Analytics</h4>
+      <p class="infographic-subtitle">Key diagnostic metrics for clinical consideration.</p>
+    </div>
+    <div class="infographic-three-column-grid">
+      <div class="infographic-metric-box">
+        <div class="infographic-metric-icon bg-light-red"><i class="fa-solid fa-heart-pulse"></i></div>
+        <div class="infographic-metric-text">
+          <strong>1 Donation = 3 Lives Saved</strong>
+          <p>Separated into red cells, plasma, and platelets to treat multiple patient scenarios.</p>
+        </div>
+      </div>
+      <div class="infographic-metric-box">
+        <div class="infographic-metric-icon bg-light-orange"><i class="fa-solid fa-dna"></i></div>
+        <div class="infographic-metric-text">
+          <strong>Cannot Be Manufactured</strong>
+          <p>Human donors are the exclusive source for emergency replacement pipelines.</p>
+        </div>
+      </div>
+      <div class="infographic-metric-box">
+        <div class="infographic-metric-icon bg-light-blue"><i class="fa-solid fa-hourglass-half"></i></div>
+        <div class="infographic-metric-text">
+          <strong>Every 2 Seconds</strong>
+          <p>An individual requires dynamic whole blood transfusions across healthcare infrastructures.</p>
+        </div>
+      </div>
+    </div>
   </div>
 
 </div>

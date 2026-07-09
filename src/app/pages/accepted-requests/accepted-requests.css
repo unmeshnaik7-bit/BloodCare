@@ -1,0 +1,495 @@
+/* ================= SYSTEM COMPOSITOR OVERVIEW ================= */
+.dashboard-container {
+  background-color: #F8FAFC;
+ font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  color: #1F2937;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+/* ================= COMPONENT CORNER RADII & DEPTH (NO BOX SHADOWS VARIABLES) ================= */
+.premium-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02), 0 2px 4px -1px rgba(0, 0, 0, 0.01);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+  animation: slideInUp 0.5s ease-out;
+}
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.04), 0 4px 6px -2px rgba(0, 0, 0, 0.02);
+}
+
+/* ================= TOP SECTION STYLING ================= */
+.dashboard-header-block {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.page-main-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #1F2937;
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.text-primary-color { color: #E63946; }
+.text-success-color { color: #22C55E; }
+.text-emergency { color: #D97706; }
+
+.page-subtitle {
+  font-size: 0.95rem;
+  color: #64748B;
+  margin: 0;
+  max-width: 680px;
+  line-height: 1.5;
+}
+
+/* STATISTICS STRIP ELEMENTS */
+.mini-stats-strip {
+  display: flex;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 12px 20px;
+  gap: 24px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.01);
+}
+.strip-stat-box {
+  display: flex;
+  flex-direction: column;
+}
+.strip-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.strip-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin-top: 2px;
+}
+
+/* ================= MODERN FILTER ENGINE BAR ================= */
+.dashboard-filter-bar {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.search-input-wrapper {
+  position: relative;
+  flex-grow: 1;
+  max-width: 480px;
+}
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #94A3B8;
+}
+.filter-input-control {
+  width: 100%;
+  padding: 10px 14px 10px 40px;
+  background-color: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: #1F2937;
+  outline: none;
+  box-sizing: border-box;
+}
+.filter-input-control:focus {
+  border-color: #E63946;
+  background-color: #FFFFFF;
+}
+.filter-dropdown-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.filter-select-control {
+  padding: 10px 16px;
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  color: #1F2937;
+  font-weight: 500;
+  outline: none;
+}
+.btn-ui-action-refresh {
+  background-color: #FFF5F5;
+  color: #E63946;
+  border: 1px solid #FEE2E2;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+.btn-ui-action-refresh:hover {
+  background-color: #FEE2E2;
+}
+
+/* ================= DASHBOARD LAYOUT SCHEME GRID ================= */
+.dashboard-main-workspace {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  align-items: start;
+}
+
+/* ================= MEDICAL CARD CORE LAYOUTS ================= */
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.patient-identity-block {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.patient-initials-avatar {
+  width: 54px;
+  height: 54px;
+  background-color: #FFF5F5;
+  border: 2px dashed #E63946;
+  color: #E63946;
+  border-radius: 50%;
+  font-size: 1.3rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.patient-title-name {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 6px 0;
+}
+.badge-row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.badge-pill {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.pill-alert-critical { background-color: #FEF3C7; color: #D97706; }
+.pill-status-accepted { background-color: #DCFCE7; color: #22C55E; animation: badgePulse 2s infinite alternate; }
+
+/* RECTANGULAR BLOOD COMPACT MODULE */
+.blood-group-badge-box {
+  background: linear-gradient(135deg, #E63946 0%, #b81d2b 100%);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.2);
+}
+.blood-group-tag-value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.blood-group-lbl {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+.section-divider {
+  border: 0;
+  border-top: 1px solid #E5E7EB;
+  margin: 18px 0;
+}
+
+/* MEDICAL INTERNAL GRID SPECIFICATIONS */
+.card-body-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+.metric-data-tile {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background-color: #F8FAFC;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.metric-data-tile:hover {
+  border-color: #CBD5E1;
+}
+.tile-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+  flex-shrink: 0;
+}
+.icon-hospital { background-color: #EFF6FF; color: #2563EB; }
+.icon-location { background-color: #F0FDF4; color: #16A34A; }
+.icon-contact { background-color: #F5F3FF; color: #7C3AED; }
+.icon-phone { background-color: #FFF5F5; color: #E63946; }
+
+.tile-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 2px;
+}
+.tile-value {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
+}
+
+/* INTERACTIVE ACTION PACK FOOTER BUTTONS */
+.card-footer-action-matrix {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 10px;
+}
+.btn-action-trigger {
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+.action-call-now {
+  background-color: #22C55E;
+  color: #FFFFFF;
+}
+.action-call-now:hover {
+  background-color: #16a34a;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.25);
+}
+.action-secondary-placeholder {
+  background-color: #F1F5F9;
+  color: #475569;
+}
+.action-secondary-placeholder:hover {
+  background-color: #E2E8F0;
+  color: #1F2937;
+}
+.action-complete-placeholder {
+  background-color: #FFF5F5;
+  color: #E63946;
+}
+.action-complete-placeholder:hover {
+  background-color: #FEE2E2;
+}
+
+/* ANIMATED CALL ICON HOVER EFFECT */
+.action-call-now:hover .animate-wiggle {
+  animation: iconWiggle 0.3s infinite alternate;
+}
+
+/* ================= RIGHT CLINICAL SIDEBAR PANEL ================= */
+.clinical-advisory-panel {
+  background-color: #FFFFFF;
+  position: sticky;
+  top: 24px;
+}
+.advisory-panel-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.advisory-intro-desc {
+  font-size: 0.85rem;
+  color: #64748B;
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+}
+.clinical-rules-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.clinical-rules-checklist li {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 18px;
+  align-items: flex-start;
+}
+.clinical-rules-checklist li:last-child {
+  margin-bottom: 0;
+}
+.checklist-marker {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: #FFF5F5;
+  color: #E63946;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.checklist-text {
+  font-size: 0.85rem;
+  color: #1F2937;
+  line-height: 1.45;
+}
+
+/* ================= BOTTOM METRICS AGGREGATION LEDGER ================= */
+.aggregation-summary-banner {
+  margin-top: 12px;
+}
+.summary-banner-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0 0 16px 0;
+}
+.summary-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.summary-metric-box {
+  background-color: #F8FAFC;
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 4px solid #E5E7EB;
+}
+.summary-metric-box:nth-child(3) { border-left-color: #22C55E; }
+.summary-metric-box:nth-child(4) { border-left-color: #E63946; }
+
+.summary-lbl {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 4px;
+}
+.summary-val {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1F2937;
+}
+
+/* ================= EMPTY STATE COMPONENT STYLE ================= */
+.empty-state-card {
+  padding: 48px 24px;
+}
+.empty-illustration-circle {
+  width: 80px;
+  height: 80px;
+  background-color: #F1F5F9;
+  color: #94A3B8;
+  border-radius: 50%;
+  font-size: 2.2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+.empty-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 8px 0;
+}
+.empty-message {
+  font-size: 0.9rem;
+  color: #64748B;
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ================= MOTION INTERACTION LAYERS ================= */
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes badgePulse {
+  from { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.25); }
+  to { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); }
+}
+@keyframes iconWiggle {
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
+}
+
+/* ================= MEDIA RESPONSIVENESS MATRIX ================= */
+@media (max-width: 1200px) {
+  .dashboard-main-workspace {
+    grid-template-columns: 1fr;
+  }
+  .clinical-advisory-panel {
+    position: static;
+  }
+}
+@media (max-width: 992px) {
+  .card-footer-action-matrix {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 576px) {
+  .dashboard-container { padding: 1.25rem 1rem; }
+  .dashboard-header-block { flex-direction: column; gap: 16px; }
+  .mini-stats-strip { width: 100%; box-sizing: border-box; justify-content: space-between; }
+  .card-footer-action-matrix { grid-template-columns: 1fr; }
+  .card-header-flex { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .blood-group-badge-box { width: 100%; text-align: left; box-sizing: border-box; }
+}

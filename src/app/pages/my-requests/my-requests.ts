@@ -2,6 +2,7 @@ import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BloodRequestService } from '../../services/blood-request.service';
 import Swal from 'sweetalert2';
+import { CurrentUser } from '../../services/current-user';
 
 @Component({
   selector: 'app-my-requests',
@@ -18,23 +19,21 @@ export class MyRequests implements OnInit {
   constructor(
     private bloodRequestService: BloodRequestService,
     private cdr: ChangeDetectorRef,
+    private currentUserService: CurrentUser
   ) {}
 
   ngOnInit(): void {
-    const rawValue = localStorage.getItem('donorId');
+    const user = this.currentUserService.getCurrentUser();
 
-    console.log('RAW VALUE =', rawValue);
-    console.log('TYPE =', typeof rawValue);
+    console.log('RAW VALUE =', user);
+    console.log('TYPE =', typeof user);
 
-    const donorId = Number(rawValue);
-
-    console.log('NUMBER VALUE =', donorId);
-
-    if (isNaN(donorId)) {
-      console.log('DONOR ID IS NaN');
+    if (!user) {
+      console.log('No user logged in user found');
       return;
     }
-
+    const donorId = user.id;
+    console.log('DONOR ID =', donorId);
     this.bloodRequestService.getMyRequest(donorId).subscribe({
       next: (data: any) => {
         this.requests = data;

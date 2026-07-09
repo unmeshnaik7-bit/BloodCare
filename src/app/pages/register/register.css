@@ -1,189 +1,148 @@
-/* =========================
-   BLOODCARE REGISTER PAGE
-========================= */
+/* Startup Theme Specific Additions */
+.brand-sidebar {
+  background: linear-gradient(145deg, #e31a49, #f3cece 50%, #f98c8c);
+}
+.logo-icon-box {
+  width: 38px;
+  height: 38px;
+  background-color: #E63946;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(230, 57, 70, 0.25);
+}
+.text-brand-red { color: #E63946; }
+.badge-hero {
+  background-color: #FFEBEB;
+  color: #E63946;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.bg-red-soft { background-color: #FFF0F1; }
+.icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.section-indicator {
+  width: 4px;
+  height: 14px;
+  background-color: #E63946;
+  border-radius: 10px;
+  display: inline-block;
+}
+.extra-small { font-size: 11px; }
+.text-xs { font-size: 12px; }
+.border-b-light { border-bottom: 1px solid #F1F5F9; }
+.bg-light-disabled { background-color: #F8FAFC !important; }
 
-
-/* Container */
-.main-container {
-    min-height: 100vh;
-    min-width: 100vw;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 40px 15px;
-    background: #0f1219;
+/* Custom Form Groups for Input Icons */
+.input-group-custom {
+  background: #ffffff;
+  border-color: #E5E7EB !important;
+  height: 52px;
+}
+.input-group-custom:focus-within {
+  border-color: #E63946 !important;
+  box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.12);
+}
+.input-group-custom input:focus, .input-group-custom select:focus {
+  box-shadow: none !important;
+  outline: none !important;
 }
 
-/* Card */
-.glass-card {
-    width: 100%;
-    max-width: 950px;
-
-     background: #161b26;
-    backdrop-filter: blur(20px);
-
-    border: 1px solid rgba(255,255,255,0.15);
-
-    border-radius: 25px;
-    padding: 40px;
-
-    box-shadow:
-        0 10px 40px rgba(0,0,0,0.35),
-        0 0 25px rgba(120, 72, 72, 0.099);
+/* Avatar Layout styles */
+.avatar-preview-box {
+  width: 60px;
+  height: 60px;
+  background-color: #F1F5F9;
+  border-color: #E2E8F0 !important;
+}
+.avatar-upload-badge {
+  width: 22px;
+  height: 22px;
+  background-color: #E63946;
+  font-size: 10px;
 }
 
-/* Heading */
-.form-side h2 {
-    color: white;
-    font-weight: 700;
+/* Strength Metric Layout Indicator */
+.progress-bar-container {
+  height: 6px;
+  width: 100%;
+  background-color: #F1F5F9;
 }
-
-.form-side p {
-    color: #cbd5e1 !important;
+.progress-segment {
+  height: 100%;
+  width: 33.33%;
 }
+.segment-danger { background-color: #E63946; }
+.segment-warning { background-color: #F59E0B; }
+.segment-empty { background-color: transparent; }
+.btn-pwd-toggle { top: 14px; z-index: 5; }
+.hover-underline:hover { text-decoration: underline !important; }
 
-/* Blood Icon */
-.fa-droplet {
-    color: #ef4444;
-    animation: pulse 2s infinite;
-}
 
-@keyframes pulse {
-    0%{
-        transform: scale(1);
-    }
 
-    50%{
-        transform: scale(1.1);
-    }
+/* ========================================================
+   PREMIUM SUBMIT BUTTON - BLOODCARE LIGHT THEME
+   ======================================================== */
 
-    100%{
-        transform: scale(1);
-    }
-}
-
-/* Inputs */
-.form-control,
-.form-select {
-
-    height: 55px;
-
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.15);
-
-    border-radius: 12px;
-
-    color: white;
-
-    transition: all .3s ease;
-}
-
-/* Placeholder */
-.form-control::placeholder {
-    color: #cbd5e1;
-}
-
-/* Date icon */
-input[type="date"] {
-    color: #cbd5e1;
-}
-
-/* Dropdown options */
-.form-select option {
-    color: black;
-}
-
-/* Focus Effect */
-.form-control:focus,
-.form-select:focus {
-
-    background: rgba(255,255,255,0.12);
-
-    border-color: #ef4444;
-
-    box-shadow: 0 0 15px rgba(239,68,68,0.4);
-
-    color: white;
-}
-
-/* Readonly Age */
-input[readonly] {
-    background: rgba(255,255,255,0.05);
-    cursor: not-allowed;
-}
-
-/* Checkbox */
-.form-check-input {
-    border: 2px solid #ef4444;
-}
-
-.form-check-input:checked {
-    background-color: #ef4444;
-    border-color: #ef4444;
-}
-
-.form-check-label {
-    color: #e2e8f0;
-}
-
-/* Submit Button */
 .btn-submit {
-
-    height: 58px;
-
-    border: none;
-    border-radius: 14px;
-
-    background: linear-gradient(
-        135deg,
-        #dc2626,
-        #ef4444
-    );
-
-    color: white;
+    /* Layout & Sizing */
+    height: 54px;
+    width: 100%;
+    padding: 0 24px;
+    
+    /* Typography matching Poppins */
+    font-family: 'Poppins', sans-serif;
+    font-size: 16px;
     font-weight: 600;
-    font-size: 17px;
-
-    transition: all .3s ease;
+    letter-spacing: 0.3px;
+    color: #ffffff !important; /* Forces crisp white text */
+    
+    /* Borders & Background - Premium Start-up Red Gradient */
+    border: none;
+    border-radius: 12px; /* Smooth rounded corners (16px-20px range look) */
+    background: linear-gradient(135deg, #E63946 0%, #EF4755 100%);
+    
+    /* Depth Shadow Layering */
+    box-shadow: 0 4px 14px rgba(230, 57, 70, 0.25);
+    
+    /* Animation Properties */
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* Hover */
+/* Smooth Premium Hover State */
 .btn-submit:hover {
-
-    transform: translateY(-3px);
-
-    box-shadow:
-        0 12px 25px rgba(239,68,68,0.45);
+    background: linear-gradient(135deg, #C92A3A 0%, #E63946 100%);
+    transform: translateY(-2px); /* Premium floating sensation */
+    box-shadow: 0 6px 20px rgba(230, 57, 70, 0.38);
 }
 
-/* Login Link */
-a {
-    transition: .3s;
+/* Micro-Interaction Active Press State */
+.btn-submit:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 10px rgba(230, 57, 70, 0.2);
 }
 
-a:hover {
-    color: #ff6b6b !important;
+/* Accessibility / Focus Indicator */
+.btn-submit:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.35), 0 4px 14px rgba(230, 57, 70, 0.25);
 }
 
-/* Autofill Fix */
-input:-webkit-autofill {
-    -webkit-text-fill-color: white;
-    transition: background-color 9999s;
+/* Alignment utility inside button to make sure icon stays unified with text */
+.btn-submit i {
+    font-size: 18px;
+    transition: transform 0.2s ease;
 }
 
-/* Responsive */
-@media(max-width:768px){
-
-    .glass-card{
-        padding:25px;
-    }
-
-    .form-control,
-    .form-select{
-        height:50px;
-    }
-
-    .form-side h2{
-        font-size:1.6rem;
-    }
+.btn-submit:hover i {
+    transform: scale(1.1); /* Micro-interaction bounce on the heart icon */
 }

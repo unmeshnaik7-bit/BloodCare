@@ -1,0 +1,753 @@
+/* ==========================================================================
+   BLOODCARE CUSTOM PREMIUM ABOUT US CORE STYLESHEET
+   Engine Specs: Pure Hex Values, Flexbox/Grid Layouts, No CSS Variables.
+   ========================================================================== */
+
+.bloodcare-about-wrapper {
+  background: #F8FAFC;
+  color: #1F2937;
+  font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Base Container Width Control */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Universal Typography Utilities */
+.section-header-center {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-sub {
+  color: #E63946;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.section-header-center h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #1F2937;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.grid-two-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .grid-two-columns {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* ==================== HERO BANNER DESIGN ==================== */
+.about-hero-section {
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  color: #FFFFFF;
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-grid-pattern {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  /* background-image: linear-gradient(#FFFFFF 1px, transparent 1px), linear-gradient(90deg, #FFFFFF 1px, transparent 1px); */
+  background-size: 24px 24px;
+}
+
+.about-hero-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 3rem;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 992px) {
+  .about-hero-container {
+    grid-template-columns: 1fr;
+  }
+  .hero-visual-content {
+    display: none;
+  }
+}
+
+.medical-tag {
+  background: rgba(230, 57, 70, 0.15);
+  color: #E63946;
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid rgba(230, 57, 70, 0.2);
+  display: inline-block;
+}
+
+.hero-text-content h1 {
+  font-size: 3.25rem;
+  font-weight: 800;
+  margin: 1.25rem 0;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.text-highlight {
+  color: #E63946;
+}
+
+.hero-text-content p {
+  color: #94A3B8;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin: 0 0 2rem 0;
+  max-width: 620px;
+}
+
+.hero-quote-box {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  font-size: 0.9rem;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-style: italic;
+}
+
+/* Premium Floating Core Illustration Visual */
+.hero-visual-content {
+  display: flex;
+  justify-content: center;
+}
+
+.illustration-card {
+  width: 280px;
+  height: 280px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 40px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: floatingLift 4rem infinite ease-in-out;
+}
+
+.blood-shield-badge {
+  width: 100px;
+  height: 100px;
+  background: #E63946;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 15px 35px rgba(230, 57, 70, 0.4);
+  z-index: 3;
+}
+
+.main-droplet-icon {
+  font-size: 3rem;
+}
+
+.pulse-ring-one, .pulse-ring-two {
+  position: absolute;
+  border: 1px solid rgba(230, 57, 70, 0.15);
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.pulse-ring-one {
+  width: 180px;
+  height: 180px;
+  animation: circlePulse 3s infinite linear;
+}
+
+.pulse-ring-two {
+  width: 250px;
+  height: 250px;
+  animation: circlePulse 4s infinite linear;
+}
+
+@keyframes floatingLift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes circlePulse {
+  0% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.3; }
+  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.8; }
+  100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0.3; }
+}
+
+/* ==================== PLATFORM INTRO WORKSPACE ==================== */
+.platform-intro-section {
+  padding: 6rem 0;
+  background: #FFFFFF;
+}
+
+.intro-left h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #1F2937;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin: 0.5rem 0 1.25rem 0;
+}
+
+.intro-left p {
+  color: #6B7280;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.intro-right-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.mini-feature-strip {
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  padding: 1.5rem;
+  border-radius: 18px;
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+}
+
+.mini-feature-strip .strip-icon {
+  font-size: 1.75rem;
+  background: #FFFFFF;
+  padding: 0.5rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.mini-feature-strip h4 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.mini-feature-strip p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+/* ==================== INTENT / CARDS STRIP ==================== */
+.core-intent-section {
+  padding: 3rem 0 6rem 0;
+}
+
+.intent-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 22px;
+  padding: 2.5rem;
+  box-shadow: 0 10px 25px -5px rgba(148, 163, 184, 0.08);
+  transition: transform 0.2s ease;
+}
+
+.intent-card:hover {
+  transform: translateY(-6px);
+}
+
+.intent-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.intent-icon {
+  font-size: 2rem;
+  background: #F8FAFC;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+}
+
+.intent-card h3 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.intent-card p {
+  margin: 0;
+  color: #6B7280;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+/* Decorative Card Framing Left Accents */
+.mission-theme { border-left: 4px solid #E63946; }
+.vision-theme { border-left: 4px solid #3B82F6; }
+
+/* ==================== IMPACT COUNTER STRIP ==================== */
+.impact-metrics-strip {
+  background: #1F2937;
+  color: #FFFFFF;
+  padding: 4rem 0;
+}
+
+.metrics-flex-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.metric-block {
+  flex-grow: 1;
+  text-align: center;
+  min-width: 220px;
+}
+
+.counter-text {
+  font-size: 2.75rem;
+  font-weight: 800;
+  color: #E63946;
+  margin: 0 0 0.25rem 0;
+  letter-spacing: -0.02em;
+}
+
+.metric-label {
+  margin: 0;
+  color: #9CA3AF;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+/* ==================== WORKFLOW HORIZONTAL TRACK ==================== */
+.workflow-timeline-section {
+  padding: 6rem 0;
+  background: #FFFFFF;
+}
+
+.master-timeline-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 4rem;
+  flex-wrap: wrap;
+}
+
+.timeline-node-card {
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 2rem;
+  flex-grow: 1;
+  flex-basis: 280px;
+  position: relative;
+}
+
+.node-number {
+  position: absolute;
+  top: -20px;
+  left: 2rem;
+  background: #E63946;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+}
+
+.timeline-node-card h4 {
+  margin: 0.5rem 0 0.75rem 0;
+  font-size: 1.15rem;
+  color: #1F2937;
+}
+
+.timeline-node-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+.timeline-arrow-connector {
+  font-size: 1.5rem;
+  color: #D1D5DB;
+}
+
+@media (max-width: 992px) {
+  .timeline-arrow-connector {
+    display: none;
+  }
+  .master-timeline-track {
+    flex-direction: column;
+    gap: 3rem;
+  }
+}
+
+/* ==================== CORE PLATFORM VALUES ==================== */
+.core-values-section {
+  padding: 6rem 0;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2rem;
+}
+
+.value-item-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.value-emoji {
+  font-size: 2.25rem;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.value-item-card h4 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1.2rem;
+  color: #1F2937;
+}
+
+.value-item-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+/* ==================== TECHNOLOGY METRICS STACK ==================== */
+.tech-stack-section {
+  padding: 6rem 0;
+  background: #FFFFFF;
+  border-top: 1px solid #E5E7EB;
+}
+
+.tech-grid-logos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.tech-pill-card {
+  border: 1px solid #E5E7EB;
+  background: #F8FAFC;
+  padding: 1.5rem;
+  border-radius: 18px;
+  position: relative;
+  padding-left: 2.5rem;
+}
+
+.tech-indicator {
+  position: absolute;
+  left: 1.25rem;
+  top: 1.75rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.angular-color { background: #DD0031; }
+.boot-color { background: #6DB33F; }
+.mysql-color { background: #00758F; }
+
+.tech-pill-card strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #1F2937;
+}
+
+.tech-pill-card p {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.8rem;
+  color: #6B7280;
+}
+
+/* ==================== MEDICAL CLINICAL FACTS ==================== */
+.medical-facts-section {
+  padding: 3rem 0;
+}
+
+.facts-display-box {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #FEF2F2;
+  border: 1px solid rgba(230, 57, 70, 0.15);
+  border-radius: 22px;
+  padding: 2.5rem;
+}
+
+.facts-header-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.facts-header-row h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #E63946;
+  font-weight: 700;
+}
+
+.facts-bullets-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 1.5rem;
+}
+
+.fact-bullet-item strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #1F2937;
+  margin-bottom: 0.25rem;
+}
+
+.fact-bullet-item p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #4B5563;
+  line-height: 1.5;
+}
+
+/* ==================== REGISTRY TESTIMONIALS ==================== */
+.registry-testimonials-section {
+  padding: 6rem 0;
+  background: #FFFFFF;
+}
+
+.testimonials-placeholder-grid {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.quote-item-card {
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 22px;
+  padding: 3rem;
+  text-align: center;
+}
+
+.quote-text {
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #374151;
+  margin: 0 0 1.5rem 0;
+}
+
+.quote-author-meta strong {
+  display: block;
+  font-size: 1rem;
+  color: #1F2937;
+}
+
+.quote-author-meta span {
+  font-size: 0.8rem;
+  color: #6B7280;
+}
+
+/* ==================== TEAM ARCHITECTS SECTION ==================== */
+.foundry-team-section {
+  padding: 6rem 0;
+}
+
+.team-cards-row {
+  display: flex;
+  justify-content: center;
+}
+
+.profile-card-premium {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 22px;
+  padding: 2.5rem;
+  text-align: center;
+  max-width: 320px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.avatar-fallback-box {
+  width: 80px;
+  height: 80px;
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem auto;
+  font-size: 2rem;
+}
+
+.profile-card-premium h4 {
+  margin: 0 0 0.15rem 0;
+  font-size: 1.15rem;
+  color: #1F2937;
+}
+
+.profile-role-title {
+  color: #E63946;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.profile-card-premium p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+/* ==================== CLOSING CTA DOCK ==================== */
+.closing-cta-banner {
+  padding: 4rem 1.5rem;
+}
+
+.cta-inner-card {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  border-radius: 24px;
+  padding: 4rem 2rem;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.cta-inner-card h2 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin: 0 0 1rem 0;
+  letter-spacing: -0.02em;
+}
+
+.cta-inner-card p {
+  color: #94A3B8;
+  max-width: 600px;
+  margin: 0 auto 2.5rem auto;
+  line-height: 1.6;
+}
+
+.cta-button-group-ui {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cta-button-group-ui button {
+  padding: 0.75rem 1.75rem;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: not-allowed;
+}
+
+.btn-primary-accent {
+  background: #E63946;
+  color: #FFFFFF;
+  border: none;
+}
+
+.btn-secondary-hollow {
+  background: transparent;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* ==================== ENTERPRISE SYSTEM FOOTER ==================== */
+.system-footer-dock {
+  background: #FFFFFF;
+  border-top: 1px solid #E5E7EB;
+  padding: 3rem 0;
+}
+
+.footer-layout-split {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-left-brand h4 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1F2937;
+}
+
+.footer-left-brand h4 span {
+  color: #E63946;
+}
+
+.footer-left-brand p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #6B7280;
+  max-width: 400px;
+}
+
+.footer-right-copyright p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #9CA3AF;
+}
+
+@media (max-width: 768px) {
+  .footer-layout-split {
+    flex-direction: column;
+    text-align: center;
+  }
+}

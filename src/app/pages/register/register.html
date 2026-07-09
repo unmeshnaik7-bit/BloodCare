@@ -1,241 +1,282 @@
 <div class="container main-container">
-
-  <div class="glass-card">
-
-    <div class="form-side">
-
-      <div class="text-center mb-4">
-        <i class="fa-solid fa-droplet text-danger fs-1"></i>
-        <h2 class="mt-2 fw-bold">BloodCare Registration</h2>
-        <p class="text-muted">
-          Join our donor network and help save lives.
-        </p>
+  <!-- Premium Layout Split Card -->
+  <div class="glass-card row g-0">
+    
+    <!-- ================= LEFT SIDE: HERO BANNER (40%) ================= -->
+    <div class="col-lg-5 d-none d-lg-flex flex-column justify-content-between brand-sidebar p-5 text-start">
+      <div class="brand-logo d-flex align-items-center gap-2">
+        <div class="logo-icon-box">
+          <i class="fa-solid fa-droplet text-white fs-4 animate-pulse"></i>
+        </div>
+        <span class="fw-bold fs-5 text-dark">Blood<span class="text-brand-red">Care</span></span>
       </div>
 
-      <form
-        [formGroup]="donorForm"
-        (ngSubmit)="onSubmit()">
-
-        <div class="row g-3">
-
-          <!-- Name -->
-          <div class="col-md-6">
-            <input
-              type="text"
-              class="form-control"
-              placeholder="Full Name"
-              formControlName="name">
-          </div>
-
-          <!-- Gender -->
-          <div class="col-md-6">
-            <select
-              class="form-select"
-              formControlName="gender">
-
-              <option value="">Select Gender</option>
-              <option>Male</option>
-              <option>Female</option>
-              <option>Other</option>
-
-            </select>
-          </div>
-
-          <!-- DOB -->
-          <div class="col-md-4">
-            <input
-              type="date"
-              class="form-control"
-              formControlName="date_of_birth"
-              (change)="calculateAge($event)">
-          </div>
-
-          <!-- Age -->
-          <div class="col-md-4">
-            <input
-              type="number"
-              class="form-control"
-              [value]="age"
-              readonly
-              placeholder="Age">
-          </div>
-
-          <!-- Blood Group -->
-          <div class="col-md-4">
-            <select
-              class="form-select"
-              formControlName="bloodGroup">
-
-              <option value="">Blood Group</option>
-              <option>A+</option>
-              <option>A-</option>
-              <option>B+</option>
-              <option>B-</option>
-              <option>AB+</option>
-              <option>AB-</option>
-              <option>O+</option>
-              <option>O-</option>
-
-            </select>
-          </div>
-
-          <!-- Phone -->
-          <div class="col-md-6">
-            <input
-              type="text"
-              class="form-control"
-              placeholder="Mobile Number"
-              formControlName="phone">
-          </div>
-
+      <div class="my-auto py-4">
+        <span class="badge rounded-pill badge-hero mb-3">Become a Hero</span>
+        <h1 class="fw-bold text-dark display-6 mb-3">Donate Blood.<br>Save Lives.</h1>
+        <p class="text-muted small lh-lg mb-4">
+          Your single donation can save up to three lives. Join our elite community of verified emergency medical donors today.
+        </p>
         
-
-          <!-- Email -->
-          <div class="col-md-12">
-            <input
-              type="email"
-              class="form-control"
-              placeholder="Email Address"
-              formControlName="email">
+        <!-- Hospital Inspired Floating Metric Element -->
+        <div class="feature-pulse-card p-4 rounded-4 bg-white border shadow-sm d-flex align-items-center gap-3">
+          <div class="icon-circle bg-red-soft">
+            <i class="fa-solid fa-heart-pulse text-brand-red fs-4"></i>
           </div>
-
-          <!-- State -->
-          <div class="col-md-4">
-            <input
-              type="text"
-              class="form-control"
-              placeholder="State"
-              formControlName="state">
+          <div>
+            <h6 class="mb-0 fw-bold text-dark text-xs">Direct Hospital Link</h6>
+            <p class="mb-0 text-muted small text-xs">Instant notification matching local banks.</p>
           </div>
+        </div>
+      </div>
 
-          <!-- District -->
-          <div class="col-md-4">
-            <input
-              type="text"
-              class="form-control"
-              placeholder="District"
-              formControlName="district">
-          </div>
+      <div class="sidebar-footer pt-3 border-top border-light">
+        <div class="d-flex align-items-center gap-2 text-muted small">
+          <i class="fa-solid fa-shield-medical text-success"></i>
+          <span>Secure, high-encryption healthcare network.</span>
+        </div>
+      </div>
+    </div>
 
-          <!-- City -->
-          <div class="col-md-4">
-            <input
-              type="text"
-              class="form-control"
-              placeholder="City"
-              formControlName="city">
-          </div>
+    <!-- ================= RIGHT SIDE: FORM WRAPPER (60%) ================= -->
+    <div class="col-lg-7 form-side p-4 p-md-5 bg-white flex-column justify-content-center">
+      
+      <!-- Mobile Native Logo Header -->
+      <div class="d-flex d-lg-none align-items-center gap-2 mb-4">
+        <i class="fa-solid fa-droplet text-brand-red fs-3"></i>
+        <h3 class="mb-0 fw-bold text-dark">BloodCare</h3>
+      </div>
 
-     
-          <!-- Pincode -->
-          <div class="col-md-6">
-            <input
-              type="text"
-              class="form-control"
-              placeholder="Pincode"
-              formControlName="pincode">
-          </div>
+      <div class="mb-4 text-start">
+        <h2 class="fw-bold tracking-tight text-dark mb-1">Create Donor Account</h2>
+        <p class="text-muted small">Please fill out your verified medical credential information below.</p>
+      </div>
 
-          <!-- Weight -->
-          <div class="col-md-6">
-            <input
-              type="number"
-              class="form-control"
-              placeholder="Weight (Kg)"
-              formControlName="weight">
-          </div>
-
+      <!-- Form Setup -->
+      <form [formGroup]="donorForm" (ngSubmit)="onSubmit()">
         
-
-          <!-- Availability -->
-          <div class="col-md-6">
-            <select
-              class="form-select"
-              formControlName="available">
-
-              <option [ngValue]="true">
-                Available
-              </option>
-
-              <option [ngValue]="false">
-                Unavailable
-              </option>
-
-            </select>
+        <!-- PROFILE IMAGE UPLOAD ARCHITECTURE -->
+        <div class="d-flex align-items-center gap-3 pb-4 mb-4 border-b-light">
+          <div class="avatar-upload-wrapper position-relative">
+            <div class="avatar-preview-box rounded-circle d-flex align-items-center justify-content-center border-2">
+              <i class="fa-solid fa-user-doctor text-muted fs-4"></i>
+            </div>
+            <label class="avatar-upload-badge rounded-circle position-absolute bottom-0 end-0 d-flex align-items-center justify-content-center cursor-pointer">
+              <i class="fa-solid fa-camera text-white"></i>
+              <input type="file" class="d-none" accept="image/*">
+            </label>
           </div>
-
-          <!-- Password -->
-          <div class="col-md-6">
-            <input
-              type="password"
-              class="form-control"
-              placeholder="Password"
-              formControlName="password">
+          <div class="text-start">
+            <h6 class="mb-0 fw-bold text-dark text-xs">Donor Profile Picture</h6>
+            <p class="mb-0 text-muted extra-small">Recommended for accelerated check-ins at hospitals.</p>
           </div>
+        </div>
 
-          <!-- Confirm Password -->
-          <div class="col-md-6">
-            <input
-              type="password"
-              class="form-control"
-              placeholder="Confirm Password"
-              formControlName="cmpassword">
+        <!-- SECTION 1: PERSONAL MEDICAL DATA -->
+        <div class="text-start mb-3">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="section-indicator"></span>
+            <span class="text-uppercase tracking-wider text-muted fw-bold extra-small">Personal & Medical Details</span>
           </div>
-
-          <!-- Terms -->
-          <div class="col-12">
-
-            <div class="form-check">
-
-              <input
-                class="form-check-input"
-                type="checkbox"
-                id="terms">
-
-              <label
-                class="form-check-label"
-                for="terms">
-
-                I agree to donate blood when eligible.
-
-              </label>
-
+          
+          <div class="row g-3">
+            <!-- Name -->
+            <div class="col-md-8">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-regular fa-user text-muted me-2"></i>
+                <input type="text" class="form-control border-0 px-1 bg-transparent" placeholder="Full Name" formControlName="name">
+              </div>
             </div>
 
+            <!-- Blood Group Dropdown -->
+            <div class="col-md-4">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-solid fa-droplet text-brand-red me-2"></i>
+                <select class="form-select border-0 px-1 bg-transparent cursor-pointer" formControlName="bloodGroup">
+                  <option value="" disabled selected>Blood Type</option>
+                  <option>A+</option>
+                  <option>A-</option>
+                  <option>B+</option>
+                  <option>B-</option>
+                  <option>AB+</option>
+                  <option>AB-</option>
+                  <option>O+</option>
+                  <option>O-</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- DOB -->
+            <div class="col-md-4">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <input type="date" class="form-control border-0 px-0 bg-transparent" formControlName="date_of_birth" (change)="calculateAge($event)">
+              </div>
+            </div>
+
+            <!-- Age -->
+            <div class="col-md-4">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all bg-light-disabled">
+                <i class="fa-solid fa-calendar-day text-muted me-2"></i>
+                <input type="number" class="form-control border-0 px-1 bg-transparent" [value]="age" readonly placeholder="Age">
+              </div>
+            </div>
+
+            <!-- Gender -->
+            <div class="col-md-4">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-solid fa-venus-mars text-muted me-2"></i>
+                <select class="form-select border-0 px-1 bg-transparent cursor-pointer" formControlName="gender">
+                  <option value="" disabled selected>Gender</option>
+                  <option>Male</option>
+                  <option>Female</option>
+                  <option>Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Weight -->
+            <div class="col-md-6">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-solid fa-weight-scale text-muted me-2"></i>
+                <input type="number" class="form-control border-0 px-1 bg-transparent" placeholder="Weight (Kg)" formControlName="weight">
+              </div>
+            </div>
+
+            <!-- Availability -->
+            <div class="col-md-6">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-regular fa-clock text-muted me-2"></i>
+                <select class="form-select border-0 px-1 bg-transparent cursor-pointer" formControlName="available">
+                  <option [ngValue]="true">Available Now</option>
+                  <option [ngValue]="false">Unavailable</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: CONTACT & LOCATION -->
+        <div class="text-start mb-3 pt-2">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="section-indicator"></span>
+            <span class="text-uppercase tracking-wider text-muted fw-bold extra-small">Contact & Communications</span>
           </div>
 
+          <div class="row g-3">
+            <!-- Phone -->
+            <div class="col-md-6">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-solid fa-phone text-muted me-2"></i>
+                <input type="text" class="form-control border-0 px-1 bg-transparent" placeholder="Mobile Number" formControlName="phone">
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="col-md-6">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-regular fa-envelope text-muted me-2"></i>
+                <input type="email" class="form-control border-0 px-1 bg-transparent" placeholder="Email Address" formControlName="email">
+              </div>
+            </div>
+
+            <!-- State -->
+            <div class="col-md-4">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <input type="text" class="form-control border-0 px-0 bg-transparent" placeholder="State" formControlName="state">
+              </div>
+            </div>
+
+            <!-- District -->
+            <div class="col-md-4">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <input type="text" class="form-control border-0 px-0 bg-transparent" placeholder="District" formControlName="district">
+              </div>
+            </div>
+
+            <!-- City -->
+            <div class="col-md-4">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <input type="text" class="form-control border-0 px-0 bg-transparent" placeholder="City" formControlName="city">
+              </div>
+            </div>
+
+            <!-- Pincode -->
+            <div class="col-md-12">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all">
+                <i class="fa-solid fa-map-pin text-muted me-2"></i>
+                <input type="text" class="form-control border-0 px-1 bg-transparent" placeholder="Pincode / Postal Code" formControlName="pincode">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 3: CREDENTIAL SECURITY -->
+        <div class="text-start mb-3 pt-2">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <span class="section-indicator"></span>
+            <span class="text-uppercase tracking-wider text-muted fw-bold extra-small">Account Access</span>
+          </div>
+
+          <div class="row g-3">
+            <!-- Password -->
+            <div class="col-md-6">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all position-relative">
+                <i class="fa-solid fa-lock text-muted me-2"></i>
+                <input type="password" #pwInput class="form-control border-0 px-1 bg-transparent pe-4" placeholder="Password" formControlName="password">
+                <button type="button" class="btn-pwd-toggle position-absolute end-0 me-3 border-0 bg-transparent text-muted" (click)="pwInput.type = pwInput.type === 'password' ? 'text' : 'password'">
+                  <i class="fa-regular" [ngClass]="pwInput.type === 'password' ? 'fa-eye' : 'fa-eye-slash'"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="col-md-6">
+              <div class="input-group-custom d-flex align-items-center px-3 border rounded-3 transition-all position-relative">
+                <i class="fa-solid fa-shield text-muted me-2"></i>
+                <input type="password" #cpwInput class="form-control border-0 px-1 bg-transparent pe-4" placeholder="Confirm Password" formControlName="cmpassword">
+              </div>
+            </div>
+          </div>
+
+          <!-- Premium Password Strength Metric Layout Bar -->
+          <div class="mt-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="extra-small font-medium text-muted">Password security index:</span>
+              <span class="extra-small fw-bold text-warning">Medium</span>
+            </div>
+            <div class="progress-bar-container rounded-pill overflow-hidden d-flex gap-1">
+              <div class="progress-segment segment-danger"></div>
+              <div class="progress-segment segment-warning"></div>
+              <div class="progress-segment segment-empty"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Terms -->
+        <div class="col-12 text-start pt-2">
+          <div class="form-check d-flex align-items-start gap-2">
+            <input class="form-check-input flex-shrink-0 mt-1 cursor-pointer" type="checkbox" id="terms">
+            <label class="form-check-label text-muted small user-select-none" for="terms">
+              I certify that I am healthy, meet basic donor criteria, and agree to donate blood when requested.
+            </label>
+          </div>
         </div>
 
         <!-- Submit Button -->
-        <button
-          class="btn btn-submit w-100 mt-4"
-          type="submit">
-
-          Complete Registration
-
+        <button class="btn btn-submit w-100 mt-4 d-flex align-items-center justify-content-center gap-2" type="submit">
+          <i class="fa-solid fa-heart-circle-check"></i>
+          Complete Official Registration
         </button>
 
-        <!-- Login Link -->
-        <div class="text-center mt-3">
-
-          <span  style="color: #e2e8f0;">
-            Already have an account?
-          </span>
-
-          <a
-            routerLink="/login"
-            class="text-danger fw-bold text-decoration-none ms-1">
-
+        <!-- Login Link Option -->
+        <div class="text-center mt-4">
+          <span class="text-muted small">Already have a medical donor account?</span>
+          <a routerLink="/login" class="text-brand-red fw-bold text-decoration-none ms-1 small hover-underline">
             Login Here
-
           </a>
-
         </div>
 
       </form>
-
     </div>
-
   </div>
-
 </div>

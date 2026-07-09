@@ -1,64 +1,196 @@
-<div class="container mt-4">
+<div class="dashboard-container">
+  
+  <div class="dashboard-header-block">
+    <div class="header-text-group">
+      <h2 class="page-main-title"><i class="fa-solid fa-square-heart text-primary-color"></i> Accepted Blood Requests</h2>
+      <p class="page-subtitle">These are the blood requests you have accepted. Please coordinate with the emergency contact point as soon as possible.</p>
+    </div>
 
-  <h2 class="text-success mb-4">
-    Accepted Requests
-  </h2>
-
-  <div *ngIf="requests.length === 0">
-    <p>No accepted requests found.</p>
+    <div class="mini-stats-strip">
+      <div class="strip-stat-box">
+        <span class="strip-label">Accepted Requests</span>
+        <strong class="strip-value text-primary-color">{{ requests.length }} Active</strong>
+      </div>
+      <div class="strip-stat-box">
+        <span class="strip-label">Today's Pool</span>
+        <strong class="strip-value">1 New</strong>
+      </div>
+      <div class="strip-stat-box">
+        <span class="strip-label">Emergency Tier</span>
+        <strong class="strip-value text-emergency">Critical</strong>
+      </div>
+      <div class="strip-stat-box">
+        <span class="strip-label">Response Rate</span>
+        <strong class="strip-value text-success-color">98.4%</strong>
+      </div>
+    </div>
   </div>
 
-  <div
-    class="card mb-3"
-    *ngFor="let request of requests">
+  <div class="dashboard-filter-bar">
+    <div class="search-input-wrapper">
+      <i class="fa-solid fa-magnifying-glass search-icon"></i>
+      <input type="text" placeholder="Search by patient name, location, or hospital..." class="filter-input-control">
+    </div>
+    <div class="filter-dropdown-group">
+      <select class="filter-select-control">
+        <option value="">All Blood Groups</option>
+        <option value="A+">A+</option>
+        <option value="O+">O+</option>
+        <option value="B+">B+</option>
+        <option value="AB+">AB+</option>
+      </select>
+      <select class="filter-select-control">
+        <option value="">All Cities</option>
+      </select>
+      <button class="btn-ui-action-refresh" type="button" title="Refresh UI Stream">
+        <i class="fa-solid fa-rotate"></i> Sync
+      </button>
+    </div>
+  </div>
 
-    <div class="card-body">
-
-      <h5>{{ request.patientName }}</h5>
-
-      <p>
-        <strong>Blood Group:</strong>
-        {{ request.bloodGroup }}
-      </p>
-
-      <p>
-        <strong>Hospital:</strong>
-        {{ request.hospitalName }}
-      </p>
-
-      <p>
-        <strong>City:</strong>
-        {{ request.city }}
-      </p>
-
-      <p>
-        <strong>Status:</strong>
-
-        <span class="badge bg-success">
-          {{ request.status }}
-        </span>
-
-      </p>
-
+  <div class="dashboard-main-workspace">
+    
+    <div class="workspace-cards-column">
       
-    <p>
-        <strong>Contact Person:</strong>
-        {{request.contactPersonName}}
-    </p>
+      <div class="premium-card empty-state-card text-center" *ngIf="requests.length === 0">
+        <div class="empty-illustration-circle">
+          <i class="fa-solid fa-box-open-full"></i>
+        </div>
+        <h3 class="empty-title">No Accepted Requests Yet</h3>
+        <p class="empty-message">You have not committed to any active or pending patient blood allocations at this moment. Explore the public match registry to connect with urgent requests near your area.</p>
+      </div>
 
-    <p>
-        <strong>Contact Number</strong>
-        {{request.contactNumber}}
-    </p>
+      <div class="premium-card medical-request-card" *ngFor="let request of requests">
+        
+        <div class="card-header-flex">
+          <div class="patient-identity-block">
+            <div class="patient-initials-avatar">
+              {{ (request.patientName ? request.patientName.charAt(0) : 'P') }}
+            </div>
+            <div class="patient-meta-header">
+              <h4 class="patient-title-name">{{ request.patientName }}</h4>
+              <div class="badge-row-meta">
+                <span class="badge-pill pill-alert-critical"><i class="fa-solid fa-triangle-exclamation"></i> Emergency Case</span>
+                <span class="badge-pill pill-status-accepted"><i class="fa-solid fa-handshake-angle"></i> {{ request.status }}</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="blood-group-badge-box">
+            <span class="blood-group-tag-value">{{ request.bloodGroup }}</span>
+            <span class="blood-group-lbl">Blood Group</span>
+          </div>
+        </div>
 
-   <a
-  [href]="'tel:' + request.contactNumber"
-  class="btn btn-success mt-2">
-  📞 Call Now
-</a>
+        <hr class="section-divider">
+
+        <div class="card-body-metrics-grid">
+          
+          <div class="metric-data-tile">
+            <div class="tile-icon icon-hospital"><i class="fa-solid fa-hospital"></i></div>
+            <div class="tile-content">
+              <span class="tile-label">Target Healthcare Center</span>
+              <p class="tile-value">{{ request.hospitalName }}</p>
+            </div>
+          </div>
+
+          <div class="metric-data-tile">
+            <div class="tile-icon icon-location"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="tile-content">
+              <span class="tile-label">City Region</span>
+              <p class="tile-value">{{ request.city }}</p>
+            </div>
+          </div>
+
+          <div class="metric-data-tile">
+            <div class="tile-icon icon-contact"><i class="fa-solid fa-id-card-clip"></i></div>
+            <div class="tile-content">
+              <span class="tile-label">Contact Coordinator</span>
+              <p class="tile-value">{{ request.contactPersonName || 'Primary Point' }}</p>
+            </div>
+          </div>
+
+          <div class="metric-data-tile">
+            <div class="tile-icon icon-phone"><i class="fa-solid fa-square-phone"></i></div>
+            <div class="tile-content">
+              <span class="tile-label">Contact Number</span>
+              <p class="tile-value">{{ request.contactNumber }}</p>
+            </div>
+          </div>
+
+        </div>
+
+        <hr class="section-divider">
+
+        <div class="card-footer-action-matrix">
+          <a [href]="'tel:' + request.contactNumber" class="btn-action-trigger action-call-now">
+            <i class="fa-solid fa-phone-volume animate-wiggle"></i> Call Representative Now
+          </a>
+          <button type="button" class="btn-action-trigger action-secondary-placeholder">
+            <i class="fa-solid fa-compass"></i> View Location
+          </button>
+          <button type="button" class="btn-action-trigger action-secondary-placeholder">
+            <i class="fa-solid fa-file-invoice"></i> View Details
+          </button>
+          <button type="button" class="btn-action-trigger action-complete-placeholder">
+            <i class="fa-solid fa-circle-check"></i> Mark Completed
+          </button>
+        </div>
+
+      </div>
 
     </div>
 
+    <div class="workspace-sidebar-column">
+      
+      <div class="premium-card clinical-advisory-panel">
+        <h4 class="advisory-panel-title"><i class="fa-solid fa-shield-heart text-primary-color"></i> Critical Emergency Rules</h4>
+        <p class="advisory-intro-desc">Every minute counts when providing blood life lines. Review the guidelines below prior to checking in:</p>
+        
+        <ul class="clinical-rules-checklist">
+          <li>
+            <div class="checklist-marker"><i class="fa-solid fa-clock"></i></div>
+            <div class="checklist-text"><strong>Immediate Contact:</strong> Phone the designated representative within 5 minutes of locking requests.</div>
+          </li>
+          <li>
+            <div class="checklist-marker"><i class="fa-solid fa-vial-circle-check"></i></div>
+            <div class="checklist-text"><strong>Cross-Verify Group:</strong> Re-confirm accurate compatibility match requirements with the hospital staff.</div>
+          </li>
+          <li>
+            <div class="checklist-marker"><i class="fa-solid fa-address-card"></i></div>
+            <div class="checklist-text"><strong>Identity Credentials:</strong> Bring your National Registry Donor Card or matching system credential barcodes.</div>
+          </li>
+          <li>
+            <div class="checklist-marker"><i class="fa-solid fa-hospital-user"></i></div>
+            <div class="checklist-text"><strong>Punctuality Targets:</strong> Ensure you reach the target coordinates safely within your declared timeline framework.</div>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="premium-card aggregation-summary-banner">
+    <h4 class="summary-banner-title"><i class="fa-solid fa-chart-pie-simple"></i> System Aggregation Ledger</h4>
+    <div class="summary-banner-grid">
+      <div class="summary-metric-box">
+        <span class="summary-lbl">Total Logged Commitments</span>
+        <h3 class="summary-val">{{ requests.length }} Requests</h3>
+      </div>
+      <div class="summary-metric-box">
+        <span class="summary-lbl">Pending Outreach Checkpoints</span>
+        <h3 class="summary-val">0 Active</h3>
+      </div>
+      <div class="summary-metric-box">
+        <span class="summary-lbl">Completed Lifetime Cycles</span>
+        <h3 class="summary-val text-success-color">14 Safe Allocations</h3>
+      </div>
+      <div class="summary-metric-box">
+        <span class="summary-lbl">Estimated Lives Saved</span>
+        <h3 class="summary-val text-primary-color">42 Patients</h3>
+      </div>
+    </div>
   </div>
 
 </div>

@@ -1,293 +1,567 @@
-/* =========================
-   Background
-========================= */
-
-body{
-    background:#f5f7fb;
-    min-height:100vh;
-    font-family:Arial, Helvetica, sans-serif;
+/* ================= GLOBAL DESIGN BASE ================= */
+.dashboard-container {
+  background-color: #F8FAFC;
+   font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
+  color: #1F2937;
+  min-height: 100vh;
+  padding-bottom: 3rem;
+  animation: fadeIn 0.6s ease-out;
 }
 
-/* =========================
-   Main Card
-========================= */
-
-.profile-card{
-
-    max-width:950px;
-    margin:auto;
-
-    background:#fff;
-
-    border-radius:20px;
-
-    overflow:hidden;
-
-    box-shadow:0 10px 30px rgba(0,0,0,0.15);
-
+/* ================= BANNER & GRAPHICS ================= */
+.dashboard-banner {
+  height: 220px;
+  background: linear-gradient(135deg, #E63946 0%, #b81d2b 100%);
+  position: relative;
+  overflow: hidden;
+  border-bottom-left-radius: 20px;
+  border-bottom-right-radius: 20px;
+}
+.banner-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.15) 0%, transparent 50%);
+}
+.banner-graphic {
+  position: absolute;
+  right: 6%;
+  bottom: -20px;
+  opacity: 0.12;
+}
+.banner-heart-icon {
+  font-size: 14rem;
+  color: #FFFFFF;
 }
 
-/* =========================
-   Header
-========================= */
-
-.profile-header{
-
-    background:linear-gradient(135deg,#7535e5,#c2182f);
-
-    padding:40px 20px;
-
-    text-align:center;
-
-    color:white;
-
+/* ================= DASHBOARD LAYOUT GRID ================= */
+.dashboard-grid {
+  max-width: 1280px;
+  margin: -100px auto 0 auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 24px;
 }
 
-/* =========================
-   Profile Image
-========================= */
-
-.profile-img{
-
-    width:170px;
-
-    height:170px;
-
-    border-radius:50%;
-
-    object-fit:cover;
-
-    border:6px solid white;
-
-    box-shadow:0 8px 25px rgba(0,0,0,.3);
-
-    transition:.3s;
-
+/* ================= CONTEMPORARY PREMIUM CARDS ================= */
+.premium-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease;
+  animation: slideUp 0.6s ease-out;
+}
+.premium-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 20px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
 }
 
-.profile-img:hover{
-
-    transform:scale(1.05);
-
+/* ================= AVATAR & PICTURE UPLOAD ELEMENTS ================= */
+.profile-summary-card {
+  position: relative;
+}
+.profile-img-container {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 16px auto;
+  position: relative;
+  border-radius: 50%;
+  padding: 5px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  border: 3px solid #E5E7EB;
+}
+.profile-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+.profile-img-container:hover .profile-img {
+  transform: scale(1.06);
+}
+.avatar-edit-overlay {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  background-color: #E63946;
+  color: #FFFFFF;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+  transition: background-color 0.2s, transform 0.2s;
+}
+.avatar-edit-overlay:hover {
+  background-color: #b81d2b;
+  transform: scale(1.1);
+}
+.upload-actions-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.btn {
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+.btn-light {
+  background-color: #F1F5F9;
+  color: #1F2937;
+  border: 1px solid #E5E7EB;
+}
+.btn-light:hover {
+  background-color: #E2E8F0;
+}
+.btn-success {
+  background-color: #22C55E;
+  color: #FFFFFF;
+}
+.btn-success:hover {
+  background-color: #16a34a;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
 }
 
-/* =========================
-   Name
-========================= */
-
-.profile-header h2{
-
-    margin-top:20px;
-
-    font-weight:bold;
-
+/* ================= TYPOGRAPHY & TITLES ================= */
+.donor-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 8px 0 4px 0;
+}
+.donor-meta-sub {
+  font-size: 0.85rem;
+  color: #64748B;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title i {
+  color: #E63946;
 }
 
-/* =========================
-   Blood Group Badge
-========================= */
-
-.blood-badge{
-
-    display:inline-block;
-
-    margin-top:10px;
-
-    padding:8px 20px;
-
-    border-radius:30px;
-
-    background:white;
-
-    color:#d32f2f;
-
-    font-weight:bold;
-
-    font-size:15px;
-
+/* ================= HEALTHCARE STYLE BADGES ================= */
+.badge-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.blood-badge, .status-badge, .verified-badge {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.blood-badge {
+  background-color: #FEE2E2;
+  color: #E63946;
+  box-shadow: 0 0 10px rgba(230, 57, 70, 0.1);
+  animation: glowEffect 2s infinite alternate;
+}
+.status-badge.available {
+  background-color: #DCFCE7;
+  color: #22C55E;
+}
+.status-badge.not-available {
+  background-color: #F1F5F9;
+  color: #64748B;
+}
+.verified-badge {
+  background-color: #EFF6FF;
+  color: #3B82F6;
 }
 
-/* =========================
-   Upload Section
-========================= */
-
-.upload-section{
-
-    margin-top:25px;
-
+/* ================= COMPLETION METER ================= */
+.completion-section {
+  background-color: #F8FAFC;
+  padding: 12px;
+  border-radius: 14px;
+  margin: 16px 0;
+}
+.completion-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #64748B;
+  margin-bottom: 6px;
+}
+.progress-bar-bg {
+  height: 8px;
+  background-color: #E5E7EB;
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background-color: #E63946;
+  border-radius: 10px;
+  transition: width 0.5s ease-out;
 }
 
-.choose-btn{
-
-    margin-right:10px;
-
-    font-weight:bold;
-
+/* ================= UTILITY METRICS INFO ================= */
+.card-divider {
+  border: 0;
+  border-top: 1px solid #E5E7EB;
+  margin: 16px 0;
+}
+.summary-details {
+  text-align: left;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  padding: 8px 0;
+}
+.s-label {
+  color: #64748B;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.s-label i {
+  width: 14px;
+}
+.s-val {
+  font-weight: 600;
+  color: #1F2937;
 }
 
-.upload-btn{
-
-    font-weight:bold;
-
+/* ================= QUICK ACTIONS STYLES ================= */
+.actions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.action-item-btn {
+  width: 100%;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1F2937;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+.action-item-btn i {
+  color: #64748B;
+  transition: color 0.2s;
+}
+.action-item-btn:hover {
+  background-color: #F8FAFC;
+  border-color: #E63946;
+  transform: translateX(4px);
+}
+.action-item-btn:hover i {
+  color: #E63946;
+}
+.action-item-btn.btn-highlight {
+  background-color: #FFF5F5;
+  border-color: #FEE2E2;
+  color: #E63946;
+}
+.action-item-btn.btn-highlight:hover {
+  background-color: #FEE2E2;
 }
 
-/* =========================
-   Body
-========================= */
+/* ================= STATS BOX INFOGRAPHIC GRID ================= */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.stat-box-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 18px;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+.stat-icon-wrapper {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+.blood-bg { background-color: #FEE2E2; color: #E63946; }
+.count-bg { background-color: #ECFDF5; color: #10B981; }
+.level-bg { background-color: #FEF3C7; color: #D97706; }
+.lives-bg { background-color: #EEF2FF; color: #4F46E5; }
 
-.profile-body{
-
-    padding:35px;
-
+.stat-label {
+  font-size: 0.8rem;
+  color: #64748B;
+  margin: 0 0 2px 0;
+}
+.stat-value {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+}
+.stat-subtext {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: #64748B;
 }
 
-/* =========================
-   Section Title
-========================= */
-
-.section-title{
-
-    margin-bottom:25px;
-
-    font-weight:bold;
-
-    color:#444;
-
+/* ================= PERSONAL DETAILED CARDS GRID ================= */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+.info-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.info-card:hover {
+  border-color: #CBD5E1;
+  transform: translateY(-2px);
+}
+.info-icon {
+  background-color: #F8FAFC;
+  color: #64748B;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.info-card:hover .info-icon {
+  background-color: #FFF5F5;
+  color: #E63946;
+}
+.info-content label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 2px;
+}
+.info-content p {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1F2937;
+  margin: 0;
 }
 
-/* =========================
-   Grid
-========================= */
-
-.info-grid{
-
-    display:grid;
-
-    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-
-    gap:20px;
-
+/* ================= ACHIEVEMENTS BADGES SECTION ================= */
+.achievements-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.badge-item {
+  flex: 1;
+  min-width: 120px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  border: 1px solid #E5E7EB;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.badge-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+.active-badge {
+  background-color: #FFF5F5;
+  border-color: #FEE2E2;
+}
+.active-badge .badge-icon-circle {
+  background-color: #E63946;
+  color: #FFFFFF;
+}
+.active-badge span {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #1F2937;
+}
+.locked-badge {
+  background-color: #FFFFFF;
+  opacity: 0.45;
+}
+.locked-badge .badge-icon-circle {
+  background-color: #E5E7EB;
+  color: #64748B;
+}
+.locked-badge span {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748B;
 }
 
-/* =========================
-   Cards
-========================= */
-
-.info-card{
-
-    background:#b1b1f544;
-
-    border-radius:15px;
-
-    padding:18px;
-
-    transition:.3s;
-
-    border-left:5px solid #dc3545;
-
+/* ================= TIMELINE INTERFACE ================= */
+.timeline-container {
+  position: relative;
+  padding-left: 24px;
+  border-left: 2px solid #E5E7EB;
+  margin-left: 12px;
+}
+.timeline-item {
+  position: relative;
+  margin-bottom: 24px;
+}
+.timeline-item:last-child {
+  margin-bottom: 0;
+}
+.timeline-marker {
+  position: absolute;
+  left: -35px;
+  top: 0;
+  background-color: #FFFFFF;
+  border: 2px solid #64748B;
+  color: #64748B;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+}
+.timeline-marker.marker-success {
+  border-color: #22C55E;
+  color: #22C55E;
+}
+.timeline-content h5 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: #1F2937;
+}
+.timeline-content p {
+  font-size: 0.85rem;
+  color: #64748B;
+  margin: 0 0 4px 0;
+}
+.timeline-time {
+  font-size: 0.75rem;
+  color: #94A3B8;
 }
 
-.info-card:hover{
-
-    transform:translateY(-5px);
-
-    box-shadow:0 10px 20px rgba(250, 148, 101, 0.26);
-
+/* ================= EMERGENCY PANEL DECORATION ================= */
+.emergency-card {
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%) !important;
+  border: none;
+}
+.emergency-text {
+  font-size: 0.85rem;
+  color: #94A3B8;
+  margin-bottom: 16px;
+}
+.emergency-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+  transition: color 0.2s;
+}
+.emergency-link i {
+  color: #E63946;
+}
+.emergency-link:hover {
+  color: #FEE2E2;
 }
 
-.info-card label{
-
-    display:block;
-
-    color:#888;
-
-    font-size:13px;
-
-    text-transform:uppercase;
-
-    margin-bottom:8px;
-
-    font-weight:bold;
-
+/* ================= ANIMATION TIMINGS ================= */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@keyframes glowEffect {
+  from { box-shadow: 0 0 8px rgba(230, 57, 70, 0.2); }
+  to { box-shadow: 0 0 18px rgba(230, 57, 70, 0.45); }
 }
 
-.info-card p{
-
-    margin:0;
-
-    font-size:18px;
-
-    font-weight:600;
-
-    color:#333;
-
+/* ================= SCREEN RESPONSIVENESS (MEDIA QUERIES) ================= */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+    margin-top: -60px;
+  }
+  .dashboard-banner {
+    height: 160px;
+  }
 }
 
-/* =========================
-   Status Badge
-========================= */
-
-.status-badge{
-
-    display:inline-block;
-
-    padding:8px 16px;
-
-    border-radius:25px;
-
-    font-weight:bold;
-
-}
-
-.available{
-
-    background:#28a745;
-
-    color:white;
-
-}
-
-.not-available{
-
-    background:#6c757d;
-
-    color:white;
-
-}
-
-/* =========================
-   Mobile
-========================= */
-
-@media(max-width:768px){
-
-    .profile-header{
-
-        padding:30px 15px;
-
-    }
-
-    .profile-img{
-
-        width:130px;
-
-        height:130px;
-
-    }
-
-    .profile-body{
-
-        padding:20px;
-
-    }
-
-    .choose-btn,
-    .upload-btn{
-
-        width:100%;
-
-        margin-top:10px;
-
-    }
-
+@media (max-width: 480px) {
+  .dashboard-grid {
+    padding: 0 12px;
+  }
+  .info-grid {
+    grid-template-columns: 1fr;
+  }
+  .achievements-flex {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
 }

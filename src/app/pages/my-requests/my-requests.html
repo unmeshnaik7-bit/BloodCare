@@ -1,106 +1,271 @@
-<div class="requests-container">
+<div class="bloodcare-dashboard-wrapper">
+  <!-- 
+  <div class="emergency-alert-banner">
+    <div class="alert-content">
+      <span class="alert-pulse-dot"></span>
+      <p><strong>Critical Alert:</strong> High demand for O-Negative and B-Negative units in your city. Broadcast live to nearby donors.</p>
+    </div>
+  </div> -->
 
-  <div class="page-header">
-    <h1>My Blood Requests</h1>
-    <p>Track all your submitted blood requests</p>
-  </div>
-
-  <div class="stats-card">
-    <h2>Total Requests</h2>
-    <span>{{ requests.length }}</span>
-  </div>
-
-  <div class="request-grid">
-
-    <div class="request-card" *ngFor="let request of requests">
-
-      <div class="card-top">
-        <span class="blood-badge">
-          {{ request.bloodGroup }}
-        </span>
-
-        <span class="request-id">
-          #{{ request.id }}
-        </span>
+  <header class="saas-hero-section">
+    <div class="hero-grid-overlay"></div>
+    <div class="hero-container">
+      <div class="hero-left">
+        <h1>My Blood Requests</h1>
+        <p>Track, audit, and orchestrate real-time emergency blood requisitions across integrated medical facility
+          networks.</p>
+        <div class="healthcare-quote">
+          <span class="quote-mark">“</span> Every individual split-second systemic action saves lives. Manage
+          requisitions with absolute precision.
+        </div>
       </div>
 
-      <h3>{{ request.patientName }}</h3>
+      <div class="hero-right">
+        <div class="hero-metric-cube">
+          <div class="cube-header">
+            <span class="cube-title">Active Requisitions</span>
+            <span class="cube-icon-badge">🩸</span>
+          </div>
+          <div class="cube-value">{{ requests.length }}</div>
+          <div class="cube-subtext">Live synchronized pipeline</div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-      <div class="info">
+  <section class="statistics-strip">
+    <div class="stat-tile total">
+      <div class="tile-row">
+        <span class="tile-number">{{ requests.length }}</span>
+        <span class="tile-icon">📄</span>
+      </div>
+      <div class="tile-label">Total Requests</div>
+      <div class="mini-trend-indicator positive">↗ 4.2% This Month</div>
+    </div>
+    <div class="stat-tile pending">
+      <div class="tile-row">
+        <span class="tile-number">3</span>
+        <span class="tile-icon">⏳</span>
+      </div>
+      <div class="tile-label">Pending Verification</div>
+      <div class="mini-trend-indicator neutral">Awaiting Review</div>
+    </div>
+    <div class="stat-tile accepted">
+      <div class="tile-row">
+        <span class="tile-number">5</span>
+        <span class="tile-icon">🤝</span>
+      </div>
+      <div class="tile-label">Accepted / Matched</div>
+      <div class="mini-trend-indicator positive">↗ Live Routing</div>
+    </div>
+    <div class="stat-tile success-rate">
+      <div class="tile-row">
+        <span class="tile-number">98.4%</span>
+        <span class="tile-icon">⚡</span>
+      </div>
+      <div class="tile-label">System Success Rate</div>
+      <div class="mini-trend-indicator high-perf">Optimal Performance</div>
+    </div>
+  </section>
 
-        <p>
-          🏥 {{ request.hospitalName }}
-        </p>
+  <main class="dashboard-split-layout">
 
-        <p>
-          📍 {{ request.city }}
-        </p>
+    <aside class="dashboard-sidebar-panel">
 
-        <p>
-          🩸 Units Needed:
-          {{ request.unitsNeeded }}
-        </p>
+      <div class="premium-panel-card ai-recommendation">
+        <div class="panel-card-header">
+          <span class="ai-stars">✨</span>
+          <h4>AI Allocation Suggestion</h4>
+        </div>
+        <p>Based on current city hospital supply trends, O+ requests have a 40% faster match velocity when routed via
+          local medical college banks.</p>
+      </div>
 
-        <p>
-          👤 {{ request.contactPersonName }}
-        </p>
+      <div class="premium-panel-card quick-actions-panel">
+        <h4>System Operations</h4>
+        <div class="quick-actions-grid">
+          <div class="action-item-card disabled-action">
+            <span class="action-icon">➕</span>
+            <span>Create New </span>
+          </div>
+          <div class="action-item-card disabled-action">
+            <span class="action-icon">🔍</span>
+            <span>Find Donors</span>
+          </div>
+          <div class="action-item-card disabled-action">
+            <span class="action-icon">🏢</span>
+            <span>Blood Banks</span>
+          </div>
+          <div class="action-item-card disabled-action">
+            <span class="action-icon">📥</span>
+            <span>Get Report</span>
+          </div>
+        </div>
+      </div>
 
-        <p>
-          📞 {{ request.contactNumber }}
-        </p>
-        <p>
-          <strong>Status:</strong>
-          {{ request.status }}
-        </p>
+      <div class="premium-panel-card compatibility-widget">
+        <h4>Universal Quick Reference</h4>
+        <div class="matrix-mini-table">
+          <div class="matrix-row"><span class="m-type">O-</span> <span class="m-desc">Universal Donor (All Red
+              Cells)</span></div>
+          <div class="matrix-row"><span class="m-type">AB+</span> <span class="m-desc">Universal Recipient (All
+              Plasma)</span></div>
+        </div>
+      </div>
+    </aside>
 
+    <section class="dashboard-main-content">
 
+      <div class="smart-glass-toolbar">
+        <div class="search-box-container">
+          <span class="glass-search-icon">🔍</span>
+          <input type="text" placeholder="Filter patient registry, blood group signatures, hospitals..." disabled />
+        </div>
+        <div class="filter-chips-container">
+          <span class="filter-chip active">All Requests</span>
+          <span class="filter-chip">Critical</span>
+          <span class="filter-chip">Fulfilled</span>
+        </div>
+      </div>
 
-        <div *ngIf="request.status === 'ACCEPTED'" class="mt-3">
+      <div class="section-title-row">
+        <h3>Live Requisition Registry</h3>
+        <span class="live-counter-badge">{{ requests.length }} Items</span>
+      </div>
 
-          <hr>
+      <div class="clinical-cards-stack" *ngIf="requests && requests.length > 0">
 
-          <h6 class="text-success">
-            Donor Information
-          </h6>
+        <div class="clinical-request-row-card" *ngFor="let request of requests"
+          [ngClass]="{'emergency-glow-card': request.status === 'ACCEPTED'}">
 
-          <p>
-            <strong>Accepted By:</strong>
-            {{ request.acceptedDonorName }}
-          </p>
+          <div class="status-indicator-strip" [ngClass]="request.status?.toLowerCase()"></div>
 
-          <p>
-            <strong>Donor Phone:</strong>
-            {{ request.acceptedDonorPhone }}
-          </p>
+          <div class="card-master-wrapper">
 
-          <a [href]="'tel:' + request.acceptedDonorPhone" class="btn btn-success btn-sm">
-            📞 Call Donor
-          </a>
+            <div class="card-left-identity">
+              <div class="clinical-blood-badge">
+                <span class="blood-type-text">{{ request.bloodGroup }}</span>
+                <span class="blood-drop-watermark">🩸</span>
+              </div>
+              <div class="patient-core-meta">
+                <div class="id-tag">REQUISITION #{{ request.id }}</div>
+                <h3 class="patient-title-name">{{ request.patientName }}</h3>
+                <span class="urgency-tag-pill" [ngClass]="request.status?.toLowerCase()">
+                  {{ request.status === 'ACCEPTED' ? 'CRITICAL HIGH' : 'ROUTINE EVALUATION' }}
+                </span>
+              </div>
+            </div>
+            <div class="card-center-medical-details">
+              <div class="clinical-data-cell">
+                <span class="cell-label">Hospital</span>
+                <span class="cell-value">🏥 {{ request.hospitalName }}</span>
+              </div>
+              <div class="clinical-data-cell">
+                <span class="cell-label">City</span>
+                <span class="cell-value">📍 {{ request.city }}</span>
+              </div>
+              <div class="clinical-data-cell highlight-cell">
+                <span class="cell-label">Units Needed</span>
+                <span class="cell-value-units">🩸 {{ request.unitsNeeded }} Units</span>
+              </div>
+            </div>
+
+            <div class="card-right-contact-details">
+              <div class="clinical-data-cell">
+                <span class="cell-label">Contact Person</span>
+                <span class="cell-value">👤 {{ request.contactPersonName }}</span>
+              </div>
+              <div class="clinical-data-cell">
+                <span class="cell-label">Phone Number</span>
+                <span class="cell-value">📞 {{ request.contactNumber }}</span>
+              </div>
+            </div>
+
+          </div>
+          <div class="card-pipeline-timeline-bar">
+            <div class="pipeline-step active">
+              <span class="step-dot"></span> <span class="step-lbl">Created</span>
+            </div>
+            <div class="pipeline-line active"></div>
+            <div class="pipeline-step"
+              [ngClass]="{'active': request.status === 'ACCEPTED' || request.status === 'COMPLETED'}">
+              <span class="step-dot"></span> <span class="step-lbl">Verified</span>
+            </div>
+            <div class="pipeline-line"
+              [ngClass]="{'active': request.status === 'ACCEPTED' || request.status === 'COMPLETED'}"></div>
+            <div class="pipeline-step"
+              [ngClass]="{'active': request.status === 'ACCEPTED' || request.status === 'COMPLETED'}">
+              <span class="step-dot"></span> <span class="step-lbl">Donor Matched</span>
+            </div>
+            <div class="pipeline-line" [ngClass]="{'active': request.status === 'COMPLETED'}"></div>
+            <div class="pipeline-step" [ngClass]="{'active': request.status === 'COMPLETED'}">
+              <span class="step-dot"></span> <span class="step-lbl">Completed</span>
+            </div>
+          </div>
+
+          <div *ngIf="request.status === 'ACCEPTED'" class="premium-donor-vault-drawer">
+            <div class="vault-header">
+              <span class="vault-secure-icon">🛡️ Secure Match Connected</span>
+              <p>Donor Verified Successfully.</p>
+            </div>
+            <div class="vault-body-grid">
+              <div class="vault-field">
+                <span class="vf-lbl">Accepted Donor Name</span>
+                <span class="vf-val">{{ request.acceptedDonorName }}</span>
+              </div>
+              <div class="vault-field">
+                <span class="vf-lbl">Mobile Number</span>
+                <span class="vf-val">{{ request.acceptedDonorPhone }}</span>
+              </div>
+              <div class="vault-cta-container">
+                <a [href]="'tel:' + request.acceptedDonorPhone" class="clinical-comms-btn">
+                  📞 Call
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="clinical-card-actions-dock">
+            <div class="left-dock-placeholders">
+              <span class="dock-meta-btn">📋 Case Logs</span>
+              <span class="dock-meta-btn">🔗 Telemetry</span>
+            </div>
+            <div class="right-dock-triggers">
+              <button class="saas-action-btn edit-trigger" (click)="updateRequest(request)">
+                ⚙️ Modify
+              </button>
+
+              <button class="saas-action-btn delete-trigger" (click)="deleteRequest(request.id)">
+                🗑️ Terminate
+              </button>
+
+              <button *ngIf="request.status === 'ACCEPTED'" class="saas-action-btn complete-trigger"
+                (click)="completeRequest(request)">
+                🚀 Complete
+              </button>
+            </div>
+          </div>
 
         </div>
-
+      </div>
+      <div class="premium-empty-state-card" *ngIf="!requests || requests.length === 0">
+        <div class="empty-radar-circle">
+          <div class="radar-wave"></div>
+          <span class="radar-center-icon">📡</span>
+        </div>
+        <h3>No Active Requisitions Identified</h3>
+        <p>The centralized medical grid is fully synchronized. Your personal deployment pipeline does not contain active
+          open files currently.</p>
+        <button class="empty-state-cta-placeholder" disabled>
+          ⚡ Deploy System Request
+        </button>
       </div>
 
-      <div class="card-footer">
+    </section>
+  </main>
 
-        <button class="edit-btn" (click)="updateRequest(request)">
-          Edit
-        </button>
-
-        <button class="delete-btn" (click)="deleteRequest(request.id)"> Delete
-        </button>
-
-        <button *ngIf="request.status === 'ACCEPTED'" class="complete-btn" (click)="completeRequest(request)">
-          Complete
-        </button>
-       
-
-
-
-      </div>
-
-    </div>
-
-  </div>
+  <button class="md3-floating-action-fab" title="Deploy Emergency Request Channel" disabled>
+    <span class="fab-plus-symbol">+</span>
+  </button>
 
 </div>

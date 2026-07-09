@@ -10,7 +10,7 @@ import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-home',
   standalone: true,
-  imports: [ Footer , CommonModule ],
+  imports: [ Footer , CommonModule ,RouterLink ],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

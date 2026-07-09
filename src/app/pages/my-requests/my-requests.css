@@ -1,145 +1,834 @@
-.requests-container {
-  padding: 30px;
-  background: #f5f7fb;
+/* ==========================================================================
+   BLOODCARE PREMIUM SAAS THEME SPECIFICATIONS
+   Direct Hex Styling Engine Only - No CSS Custom Variables or :host Hooks
+   ========================================================================== */
+
+.bloodcare-dashboard-wrapper {
+  background: #F8FAFC;
+  color: #1F2937;
+   font-family: 'Poppins', 'Segoe UI', system-ui, sans-serif;
   min-height: 100vh;
+  padding: 0 0 5rem 0;
 }
 
-.page-header {
-  margin-bottom: 25px;
+/* Emergency Top Banner */
+.emergency-alert-banner {
+  background: #DC2626;
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(220, 38, 38, 0.25);
 }
 
-.page-header h1 {
-  font-size: 34px;
-  font-weight: 700;
-  color: #222;
+.alert-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
 }
 
-.page-header p {
-  color: #666;
-  margin-top: 5px;
+
+
+/* @keyframes bannerPulse {
+  0% { transform: scale(0.9); opacity: 0.6; }
+  50% { transform: scale(1.2); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+} */
+
+/* Premium Vercel/Stripe-Style Hero Banner */
+.saas-hero-section {
+  background: linear-gradient(135deg, #1E293B 0%, #0F172A 100%);
+  color: #FFFFFF;
+  padding: 3.5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid #E5E7EB;
 }
 
-.stats-card {
-  background: linear-gradient(135deg, #dc3545, #ff6b6b);
-  color: white;
-  border-radius: 18px;
-  padding: 20px;
-  margin-bottom: 25px;
-  box-shadow: 0 10px 25px rgba(220, 53, 69, 0.3);
+.hero-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.05;
+  /* background-image: linear-gradient(#FFFFFF 1px, transparent 1px), linear-gradient(90deg, #FFFFFF 1px, transparent 1px); */
+  background-size: 20px 20px;
 }
 
-.stats-card h2 {
-  margin: 0;
-  font-size: 18px;
+.hero-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
 }
 
-.stats-card span {
-  font-size: 36px;
-  font-weight: bold;
+.system-brand-pill {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  padding: 0.35rem 0.85rem;
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  letter-spacing: 0.05em;
+  color: #F1F5F9;
 }
 
-.request-grid {
+.hero-left h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin: 0.75rem 0;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(to right, #FFFFFF, #94A3B8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-left p {
+  color: #94A3B8;
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: 0 0 1.5rem 0;
+}
+
+.healthcare-quote {
+  border-left: 3px solid #E63946;
+  padding-left: 1rem;
+  color: #64748B;
+  font-size: 0.85rem;
+  font-style: italic;
+}
+
+.hero-metric-cube {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 2rem;
+  min-width: 260px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.cube-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #94A3B8;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.cube-icon-badge {
+  background: rgba(230, 57, 70, 0.15);
+  padding: 0.4rem;
+  border-radius: 10px;
+}
+
+.cube-value {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  margin: 0.5rem 0;
+}
+
+.cube-subtext {
+  font-size: 0.75rem;
+  color: #22C55E;
+  font-weight: 500;
+}
+
+/* Statistics Strip Metrics Layout */
+.statistics-strip {
+  max-width: 1400px;
+  margin: -2rem auto 2.5rem auto;
+  padding: 0 1.5rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(350px,1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  position: relative;
+  z-index: 3;
 }
 
-.request-card {
-  background: white;
+.stat-tile {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
   border-radius: 20px;
-  padding: 22px;
-  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
-  transition: 0.3s ease;
+  padding: 1.5rem;
+  box-shadow: 0 10px 25px -5px rgba(148, 163, 184, 0.1);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.request-card:hover {
-  transform: translateY(-6px);
+.stat-tile:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 30px -5px rgba(148, 163, 184, 0.15);
 }
 
-.card-top {
+.tile-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.blood-badge {
-  background: #dc3545;
-  color: white;
-  padding: 7px 14px;
-  border-radius: 50px;
+.tile-number {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.tile-icon {
+  font-size: 1.5rem;
+}
+
+.tile-label {
+  font-size: 0.85rem;
+  color: #6B7280;
   font-weight: 600;
+  margin-top: 0.25rem;
 }
 
-.request-id {
-  color: #888;
-  font-size: 14px;
+.mini-trend-indicator {
+  font-size: 0.75rem;
+  margin-top: 0.75rem;
+  font-weight: 500;
+}
+.mini-trend-indicator.positive { color: #22C55E; }
+.mini-trend-indicator.neutral { color: #F59E0B; }
+.mini-trend-indicator.high-perf { color: #3B82F6; }
+
+/* Dashboard Split Architecture */
+.dashboard-split-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 2rem;
 }
 
-.request-card h3 {
-  margin: 18px 0;
-  color: #222;
+@media(max-width: 1024px) {
+  .dashboard-split-layout { grid-template-columns: 1fr; }
 }
 
-.info p {
-  margin: 10px 0;
-  color: #555;
-}
-
-.card-footer {
-  margin-top: 20px;
+/* Sidebar Styling Panels */
+.dashboard-sidebar-panel {
   display: flex;
-  gap: 10px;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
-.edit-btn,
-.delete-btn {
-  flex: 1;
-  border: none;
-  padding: 10px;
-  border-radius: 10px;
+.premium-panel-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+}
+
+.ai-recommendation {
+  background: linear-gradient(135deg, #FDF4F5 0%, #FFFFFF 100%);
+  border: 1px solid rgba(230, 57, 70, 0.15);
+}
+
+.panel-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.panel-card-header h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: #E63946;
+  font-weight: 700;
+}
+
+.premium-panel-card p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #6B7280;
+  line-height: 1.5;
+}
+
+.premium-panel-card h4 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+/* System Ops Dashboard Actions Grid */
+.quick-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.action-item-card {
+  background: #F8FAFC;
+  border: 1px solid #E5E7EB;
+  border-radius: 12px;
+  padding: 1rem 0.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #4B5563;
+}
+
+.disabled-action {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.action-icon {
+  font-size: 1.15rem;
+}
+
+/* Compatibility Widget Matrix */
+.matrix-mini-table {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.matrix-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #F8FAFC;
+  padding: 0.5rem 0.75rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+
+.m-type {
+  background: #1F2937;
+  color: #FFFFFF;
+  font-weight: 700;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+}
+
+.m-desc {
+  color: #6B7280;
+}
+
+/* Main Dashboard Engine Components Area */
+.smart-glass-toolbar {
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #E5E7EB;
+  border-radius: 20px;
+  padding: 1rem;
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  margin-bottom: 2rem;
+}
+
+.search-box-container {
+  position: relative;
+  flex-grow: 1;
+  max-width: 450px;
+}
+
+.search-box-container input {
+  width: 100%;
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  padding: 0.65rem 1rem 0.65rem 2.5rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: not-allowed;
+}
+
+.glass-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.95rem;
+}
+
+.filter-chips-container {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.filter-chip {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  padding: 0.45rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #4B5563;
   cursor: pointer;
+}
+
+.filter-chip.active {
+  background: #1F2937;
+  color: #FFFFFF;
+  border-color: #1F2937;
+}
+
+.section-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.section-title-row h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.live-counter-badge {
+  background: #E5E7EB;
+  color: #374151;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 50px;
+}
+
+/* Premium Clinical Cards Stack Architecture Layout */
+.clinical-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.clinical-request-row-card {
+  background: #FFFFFF;
+  border: 1px solid #E5E7EB;
+  border-radius: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s ease;
+}
+
+.clinical-request-row-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(148, 163, 184, 0.18);
+}
+
+/* High Visibility Emergency State Configuration styling rules */
+.emergency-glow-card {
+  border-color: rgba(220, 38, 38, 0.35);
+  box-shadow: 0 0 25px rgba(220, 38, 38, 0.06);
+}
+
+.status-indicator-strip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: #9CA3AF;
+}
+.status-indicator-strip.accepted { background: #22C55E; }
+.status-indicator-strip.pending { background: #F59E0B; }
+.status-indicator-strip.completed { background: #3B82F6; }
+
+.card-master-wrapper {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1.2fr 2fr 1.2fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media(max-width: 768px) {
+  .card-master-wrapper { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+/* Left Profile Block Components */
+.card-left-identity {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.clinical-blood-badge {
+  background: #E63946;
+  color: #FFFFFF;
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(230, 57, 70, 0.25);
+  flex-shrink: 0;
+}
+
+.blood-type-text {
+  font-size: 1.4rem;
+  font-weight: 800;
+  position: relative;
+  z-index: 2;
+}
+
+.blood-drop-watermark {
+  position: absolute;
+  font-size: 2rem;
+  bottom: -5px;
+  right: -5px;
+  opacity: 0.15;
+}
+
+.patient-core-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.id-tag {
+  font-family: monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 0.05em;
+}
+
+.patient-title-name {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1F2937;
+}
+
+.urgency-tag-pill {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  display: inline-block;
+  width: max-content;
+  text-transform: uppercase;
+  background: #F3F4F6;
+  color: #4B5563;
+}
+.urgency-tag-pill.accepted { background: rgba(34, 197, 94, 0.12); color: #22C55E; }
+
+/* Grid Internal Cell Structures */
+.card-center-medical-details, .card-right-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.clinical-data-cell {
+  display: flex;
+  flex-direction: column;
+}
+
+.cell-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #9CA3AF;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.cell-value {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.cell-value-units {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #E63946;
+}
+
+/* Micro Tracking Pipeline Inline Component */
+.card-pipeline-timeline-bar {
+  background: #F8FAFC;
+  border-top: 1px solid #F1F5F9;
+  border-bottom: 1px solid #F1F5F9;
+  padding: 0.75rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.pipeline-step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  color: #9CA3AF;
+  font-weight: 500;
+}
+
+.pipeline-step.active {
+  color: #1F2937;
   font-weight: 600;
 }
 
-.edit-btn {
-  background: #0d6efd;
-  color: white;
+.pipeline-step .step-dot {
+  width: 6px;
+  height: 6px;
+  background: #D1D5DB;
+  border-radius: 50%;
 }
 
-.delete-btn {
-  background: #dc3545;
-  color: white;
+.pipeline-step.active .step-dot {
+  background: #22C55E;
+  box-shadow: 0 0 8px #22C55E;
 }
 
-.edit-btn:hover {
+.pipeline-line {
+  flex-grow: 1;
+  height: 2px;
+  background: #E5E7EB;
+  margin: 0 1rem;
+}
+
+.pipeline-line.active {
+  background: #22C55E;
+}
+
+/* Secure Connected Donor Panel Subsystem */
+.premium-donor-vault-drawer {
+  background: #F0FDF4;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.15);
+  padding: 1.5rem 2rem;
+}
+
+.vault-header {
+  margin-bottom: 1rem;
+}
+
+.vault-secure-icon {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #16A34A;
+  text-transform: uppercase;
+}
+
+.vault-header p {
+  margin: 0.15rem 0 0 0;
+  font-size: 0.8rem;
+  color: #4B5563;
+}
+
+.vault-body-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.vault-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.vf-lbl {
+  font-size: 0.7rem;
+  color: #86EFAC;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.vf-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #14532D;
+}
+
+.clinical-comms-btn {
+  background: #22C55E;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  border-radius: 10px;
+  text-decoration: none;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+  transition: opacity 0.2s;
+}
+
+.clinical-comms-btn:hover {
   opacity: 0.9;
 }
 
-.delete-btn:hover {
-  opacity: 0.9;
+/* Operational Dock Action Bar Button rules */
+.clinical-card-actions-dock {
+  background: #FAFBFD;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-.complete-btn {
-  background: #198754;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 8px;
+.dock-meta-btn {
+  font-size: 0.75rem;
+  color: #9CA3AF;
+  margin-right: 1rem;
+  font-weight: 500;
+  cursor: not-allowed;
+}
+
+.right-dock-triggers {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.saas-action-btn {
+  border: 1px solid #E5E7EB;
+  background: #FFFFFF;
+  padding: 0.5rem 1rem;
+  border-radius: 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #374151;
   cursor: pointer;
+  font-family: inherit;
+  transition: all 0.15s ease;
 }
 
-.complete-btn:hover {
-  opacity: 0.9;
+.saas-action-btn:hover {
+  background: #F9FAFB;
+  border-color: #D1D5DB;
 }
 
-.status-pending {
-  color: orange;
+.saas-action-btn.delete-trigger {
+  color: #DC2626;
+  border-color: rgba(220, 38, 38, 0.15);
 }
 
-.status-accepted {
-  color: green;
+.saas-action-btn.delete-trigger:hover {
+  background: #FEF2F2;
 }
 
-.status-completed {
-  color: blue;
+.saas-action-btn.complete-trigger {
+  background: #1F2937;
+  color: #FFFFFF;
+  border-color: #1F2937;
+}
+
+.saas-action-btn.complete-trigger:hover {
+  background: #111827;
+}
+
+/* Premium System Radar Empty State Layout */
+.premium-empty-state-card {
+  background: #FFFFFF;
+  border: 2px dashed #E5E7EB;
+  border-radius: 24px;
+  padding: 5rem 2rem;
+  text-align: center;
+  max-width: 550px;
+  margin: 3rem auto;
+}
+
+.empty-radar-circle {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  background: #F8FAFC;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radar-center-icon {
+  font-size: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.radar-wave {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(230, 57, 70, 0.2);
+  border-radius: 50%;
+  animation: radarPulse 2.5s infinite linear;
+}
+
+@keyframes radarPulse {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.premium-empty-state-card h3 {
+  font-size: 1.35rem;
+  margin: 0 0 0.5rem 0;
+  color: #1F2937;
+}
+
+.premium-empty-state-card p {
+  font-size: 0.85rem;
+  color: #6B7280;
+  line-height: 1.6;
+  margin: 0 0 2rem 0;
+}
+
+.empty-state-cta-placeholder {
+  background: #E63946;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.65rem 1.5rem;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Material Design 3 Floating Action System Fab component */
+.md3-floating-action-fab {
+  position: fixed;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  width: 64px;
+  height: 64px;
+  background: #E63946;
+  color: #FFFFFF;
+  border-radius: 20px;
+  border: none;
+  font-size: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(230, 57, 70, 0.35);
+  cursor: not-allowed;
+  opacity: 0.75;
+  z-index: 9999;
 }

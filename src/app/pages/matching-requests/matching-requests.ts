@@ -2,6 +2,7 @@ import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { BloodRequest } from '../blood-request/blood-request';
 import { BloodRequestService } from '../../services/blood-request.service';
 import { CommonModule } from '@angular/common';
+import { CurrentUser } from '../../services/current-user';
 
 @Component({
   selector: 'app-matching-requests',
@@ -12,11 +13,16 @@ import { CommonModule } from '@angular/common';
 })
 export class MatchingRequests implements OnInit {
   requests: any[] = [];
-  constructor(private bloodRequestSerivce: BloodRequestService , private cdr:ChangeDetectorRef) {}
+  constructor(private bloodRequestSerivce: BloodRequestService ,
+     private cdr:ChangeDetectorRef,
+     private currentUserService: CurrentUser
+    ) {}
   ngOnInit(): void {
-    const donorId = Number(localStorage.getItem('donorId'));
-    if (isNaN(donorId)) {
-      console.log('Donor ID not found');
+    const user = this.currentUserService.getCurrentUser();
+    const donorId = user.id;
+    console.log('DONOR ID =', donorId);
+    if (!user) {
+      console.log('No user logged in user found');
       return;
     }
 
@@ -33,7 +39,12 @@ export class MatchingRequests implements OnInit {
   }
 
   acceptRequets(requestId: number) {
-    const donorId = Number(localStorage.getItem('donorId'));
+    const user = this.currentUserService.getCurrentUser();
+    if (!user) {
+      console.log('No user logged in user found');
+      return;
+    }
+    const donorId = user.id;
     this.bloodRequestSerivce.acceptRequest(requestId , donorId).subscribe({
       next: () => {
         const request = this.requests.find((r) => r.id === requestId);

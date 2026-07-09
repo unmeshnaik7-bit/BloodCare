@@ -7,6 +7,7 @@ import { BloodRequest } from '../blood-request/blood-request';
 import { BloodRequestService } from '../../services/blood-request.service';
 import { NotificationService } from '../../services/notification.service';
 import { CurrentUser } from '../../services/current-user';
+import { LoadingService } from '../../services/loading';
 
 @Component({
   selector: 'app-dashboard',
@@ -29,24 +30,28 @@ export class Dashboard implements OnInit {
     private router: Router,
     private bloodrequestService: BloodRequestService,
     private notificationService: NotificationService,
-    private currentUserService: CurrentUser
+    private currentUserService: CurrentUser,
+    private loadingService: LoadingService
   ) {}
   //LOGIN
   ngOnInit(): void {
-    const donorId = localStorage.getItem('donorId');
-    if (!donorId) {
-      console.log('No donor ID found in local storage');
+    const user = this.currentUserService.getCurrentUser();
+    if (!user) {
+      console.log('No user logged in user found');
       return;
     }
-
+    const donorId = user.id;
+    this.loadingService.show();
     this.donorService.getDonorById(Number(donorId)).subscribe({
       next: (data) => {
         this.donor = data;
+        this.loadingService.hide();
         this.cdr.detectChanges();
       },
 
       error: (err) => {
         console.log(err);
+        this.loadingService.hide();
       },
     });
 
@@ -100,7 +105,7 @@ export class Dashboard implements OnInit {
   //LOGOUT
 
   logout() {
-    localStorage.removeItem('donorId');
+    this.currentUserService.clearCurrentUser();
     alert('Logged out successfully');
     this.router.navigate(['/login']);
   }

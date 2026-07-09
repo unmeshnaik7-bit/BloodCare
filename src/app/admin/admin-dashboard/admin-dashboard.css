@@ -1,0 +1,392 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+.dashboard-container{
+
+    display:flex;
+    min-height:100vh;
+    background:#f8fafc;
+
+}
+
+.main-content{
+
+    flex:1;
+    display:flex;
+    flex-direction:column;
+
+}
+
+.content{
+
+    padding:30px;
+
+}
+
+.content h2{
+
+    font-weight:700;
+
+}
+
+.content p{
+
+    color:#777;
+    margin-top:10px;
+
+}
+
+
+
+/* ===========================
+   Statistics Cards
+=========================== */
+
+.stats-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:25px;
+    margin-top:35px;
+}
+
+.stat-card{
+    background:#fff;
+    border-radius:16px;
+    padding:22px;
+    box-shadow:0 12px 30px rgba(0,0,0,.08);
+    transition:.3s ease;
+}
+
+.stat-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+.card-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.icon{
+    width:60px;
+    height:60px;
+    border-radius:15px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:white;
+    font-size:24px;
+}
+
+.growth{
+    color:#198754;
+    font-weight:600;
+    font-size:15px;
+}
+
+.stat-card h2{
+    margin:20px 0 8px;
+    font-size:34px;
+    font-weight:700;
+}
+
+.stat-card p{
+    color:#6c757d;
+    margin:0;
+    font-size:15px;
+}
+
+
+/* ===========================
+   SMALL MOBILE (576px)
+=========================== */
+
+@media (max-width:576px){
+
+    .content h2{
+        font-size:20px;
+    }
+
+    .stat-card h2{
+        font-size:24px;
+    }
+
+    .stat-card p{
+        font-size:13px;
+    }
+
+    .growth{
+        font-size:13px;
+    }
+}
+
+/* ===========================
+   Responsive
+=========================== */
+
+@media(max-width:1200px){
+
+    .stats-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:768px){
+
+    .stats-grid{
+        grid-template-columns:1fr;
+    }
+
+    .stat-card h2{
+        font-size:28px;
+    }
+
+}
+
+
+
+/* ===========================
+   Charts Section
+=========================== */
+
+.charts-container{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:25px;
+    margin-top:35px;
+    align-items:stretch;
+}
+
+.chart-card{
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+.chart-card h3{
+    width:100%;
+    margin-bottom:20px;
+    font-size:20x;
+    font-weight:600;
+    
+}
+
+/* Canvas Size */
+
+.chart-card canvas{
+    width:100% !important;
+    height:320px !important;
+    max-width:100%;
+}
+
+.start-grid {
+    margin-bottom: 30px;
+}
+
+
+
+
+/* ===========================
+   Chart Wrapper
+=========================== */
+
+.chart-wrapper{
+
+    width:100%;
+    height:450px;
+    possition:relative;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+}
+
+.chart-wrapper canvas{
+
+    width:380px !important;
+    height:380px !important;
+
+}
+
+
+/* ===========================
+   Recent Requests Table
+=========================== */
+
+.table-card{
+
+    margin-top:35px;
+    background:#fff;
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.table-header{
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+
+}
+
+.table-header h3{
+
+    font-size:22px;
+
+}
+
+.view-all-btn{
+
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.view-all-btn:hover{
+
+    background:#bb2d3b;
+
+}
+
+.table-responsive{
+
+    overflow-x:auto;
+
+}
+
+table{
+
+    width:100%;
+    border-collapse:collapse;
+
+}
+
+thead{
+
+    background:#f8f9fa;
+
+}
+
+th,td{
+
+    padding:16px;
+    text-align:left;
+
+}
+
+tbody tr{
+
+    border-bottom:1px solid #eee;
+
+}
+
+tbody tr:hover{
+
+    background:#fafafa;
+
+}
+
+.blood-group{
+
+    background:#dc3545;
+    color:white;
+    padding:6px 12px;
+    border-radius:20px;
+    font-weight:600;
+
+}
+
+.status{
+
+    padding:6px 14px;
+    border-radius:20px;
+    color:white;
+    font-size:14px;
+
+}
+
+.status.pending{
+
+    background:#ffc107;
+    color:black;
+
+}
+
+.status.accepted{
+
+    background:#198754;
+
+}
+
+.status.completed{
+
+    background:#0d6efd;
+
+}
+
+.action-btn{
+
+    border:none;
+    background:#0d6efd;
+    color:white;
+    padding:8px 16px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.action-btn:hover{
+
+    background:#084298;
+
+}
+
+
+
+/* ===========================
+   Recent Donors
+=========================== */
+
+.profile-img{
+
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    object-fit:cover;
+    border:2px solid #dc3545;
+
+}
+
+.status.active{
+
+    background:#198754;
+    color:#fff;
+
+}
+
+.status.inactive{
+
+    background:#dc3545;
+    color:#fff;
+
+}

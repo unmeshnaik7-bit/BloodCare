@@ -1,164 +1,645 @@
-<div class="dashboard-container">
+<div class="dashboard-container light-theme">
+<!--   
+  <div class="emergency-banner" *ngIf="donor.bloodGroup !== 'O-'">
+    <div class="banner-content">
+      <span class="pulse-dot"></span>
+      <p><strong>CRITICAL EMERGENCY:</strong> O- Negative Blood is urgently required at City Central Hospital (2.4 km away).</p>
+    </div>
+    <button class="banner-close-btn" title="Dismiss Alert">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div> -->
 
-  <div class="sidebar">
-
-    <div class="profile-section">
-      <div class="avatar">
-        {{ donor.name?.charAt(0) }}
+  <header class="top-navbar">
+    <div class="nav-left">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <i class="fa-solid fa-heart-pulse"></i>
+        </div>
+        <span class="logo-text">Blood<span class="text-primary">Care</span></span>
       </div>
-
-      <h2>{{ donor.name }}</h2>
-
-      <div class="blood-group">
-        <i class="fa-solid fa-droplet" style="font-size: 24px; color: #fff;"></i>{{ donor.bloodGroup }}
+      <div class="search-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search blood requests, hospitals, camps...">
       </div>
-
-      <span class="status">
-        {{ donor.available ? 'Available' : 'Unavailable' }}
-      </span>
     </div>
 
-    <div class="sidebar-actions">
-      <button class="action-btn">
-        <i class="fa-solid fa-user-pen"></i>
-        Edit Profile
-      </button>
+    <div class="nav-right">
+      <div class="current-date-badge">
+        <i class="fa-regular fa-calendar"></i>
+        <span>July 4, 2026</span>
+      </div>
 
-      <button class="action-btn">
-        <i class="fa-solid fa-arrows-rotate"></i>
-        Change Status
-      </button>
+      <div class="theme-toggle-placeholder" title="Toggle Dark Mode (Interface Ready)">
+        <i class="fa-solid fa-moon"></i>
+      </div>
 
-      <button class="action-btn logout-btn" (click)="logout()">
-        <i class="fa-solid fa-right-from-bracket"></i>
-        Logout
-      </button>
-    </div>
-
-  </div>
-
-  <div class="main-content">
-
-    <div class="welcome-card">
-      <div>
-        <h1>Welcome Back 👋</h1>
-        <p>Thank you for saving lives through blood donation.</p>
-
-        <div class="notification-section">
-          <h3>🔔 Recent Notifications</h3>
-
-          <div *ngIf="notifications.length === 0">
-            <p style="color: #64748b; font-style: italic;">No notifications yet.</p>
-          </div>
-
-          <div class="notification-card" *ngFor="let item of notifications">
-            <p>{{ item.message }}</p>
-
-            <button
-              class="btn btn-danger btn-sm mt-2"
-              (click)="deleteNotification(item.id)">Delete
-            </button>
-          </div>
+      <div class="nav-icon-badge-wrapper">
+        <div class="nav-icon-btn">
+          <i class="fa-solid fa-bell"></i>
+          <span class="badge-count" *ngIf="notifications.length > 0">{{ notifications.length }}</span>
         </div>
       </div>
 
-      <button class="donate-btn">
-        Donate Now
-      </button>
+      <div class="vertical-divider"></div>
+
+      <div class="user-profile-menu">
+        <div class="nav-avatar">{{ donor.name?.charAt(0) }}</div>
+        <div class="nav-user-info">
+          <span class="nav-username">{{ donor.name }}</span>
+          <span class="nav-role">Verified Donor</span>
+        </div>
+        <i class="fa-solid fa-chevron-down text-muted"></i>
+      </div>
     </div>
+  </header>
 
-    <div class="stats-grid">
-      <div class="stat-card">
-        <i class="fa-solid fa-heart-circle-check"></i>
-        <h3>8</h3>
-        <p>Total Donations</p>
+  <div class="dashboard-body-wrapper">
+    
+    <aside class="sidebar">
+      <div class="sidebar-profile">
+        <div class="avatar-container">
+          <div class="main-avatar">{{ donor.name?.charAt(0) }}</div>
+          <span class="availability-dot" [class.is-available]="donor.available"></span>
+        </div>
+        <h3 class="donor-title">{{ donor.name }} <i class="fa-solid fa-circle-check verified-icon" title="Verified Profile"></i></h3>
+        
+        <div class="badge-row">
+          <span class="blood-badge"><i class="fa-solid fa-droplet"></i> {{ donor.bloodGroup }}</span>
+          <span class="status-pill" [class.available-pill]="donor.available">
+            {{ donor.available ? 'Active Match' : 'On Break' }}
+          </span>
+        </div>
       </div>
 
-      <div class="stat-card">
-        <i class="fa-solid fa-user-group"></i>
-        <h3>24</h3>
-        <p>Lives Saved</p>
-      </div>
+      <nav class="sidebar-nav">
+        <a class="nav-link active" routerLink="/dashboard">
+          <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+        </a>
+        <a class="nav-link" routerLink="/my-requests">
+          <i class="fa-solid fa-file-medical"></i> <span>My Requests</span>
+        </a>
+        <button class="nav-link-btn" routerLink="/request-blood">
+          <i class="fa-solid fa-hand-holding-medical"></i> <span>Request Blood</span>
+        </button>
+        <button class="nav-link-btn" routerLink="">
+          <i class="fa-solid fa-clock-history"></i> <span>Donation History</span>
+        </button>
+        <button class="nav-link-btn" routerLink="/notification">
+          <i class="fa-solid fa-bell"></i> <span>Notifications</span>
+          <span class="nav-badge" *ngIf="notifications.length > 0">{{ notifications.length }}</span>
+        </button>
+        <button class="nav-link-btn" routerLink="/profile">
+          <i class="fa-solid fa-user-gear"></i> <span>My Profile</span>
+        </button>
+        <button class="nav-link-btn">
+          <i class="fa-solid fa-sliders"></i> <span>Settings</span>
+        </button>
+      </nav>
 
-      <div class="stat-card">
-        <i class="fa-solid fa-hand-holding-medical"></i>
-        <h3>5</h3>
-        <p>Requests Nearby</p>
-      </div>
-
-      <div class="quick-actions">
-        <button class="action-card" routerLink="/my-requests">
-          <i class="fa-solid fa-file-medical"></i>
-          <span>My Requests</span>
+      <div class="sidebar-footer">
+        <button class="logout-action-btn" (click)="logout()">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Sign Out</span>
         </button>
       </div>
-    </div>
+    </aside>
 
-    <div class="info-card">
-      <h2>Personal Information</h2>
+    <main class="main-content">
+      
+      <section class="hero-banner-card">
+        <div class="hero-text-content">
+          <div class="health-pill">❤️ 1 Donation saves up to 3 lives</div>
+          <h1>Welcome Back, {{ donor.name }} 👋</h1>
+          <p class="hero-quote">"Your blood is precious, your donation is divine. Somewhere in a hospital ward, someone is breathing easier because of your magnificent choice."</p>
+          
+          <div class="hero-substats">
+            <div class="substat-item">
+              <span class="substat-val">350ml</span>
+              <span class="substat-lbl">Standard Donation</span>
+            </div>
+            <div class="substat-item">
+              <span class="substat-val">56 Days</span>
+              <span class="substat-lbl">Min. Frequency Wait</span>
+            </div>
+          </div>
 
-      <div class="info-grid">
-        <div>
-          <label>Name</label>
-          <input type="text" [(ngModel)]="donor.name" class="form-input">
+          <button class="hero-cta-btn">
+            <i class="fa-solid fa-heart-pulse"></i> Donate Blood Now
+          </button>
+        </div>
+        <div class="hero-graphic-placeholder">
+          <div class="heart-pulse-wave">
+            <i class="fa-solid fa-heartbeat"></i>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics-dashboard-grid">
+        <div class="premium-stat-card card-red">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Total Donations</p>
+              <h2 class="stat-number">8</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-heart-circle-check"></i></div>
+          </div>
+          <div class="card-trend text-success"><i class="fa-solid fa-arrow-trend-up"></i> <span>+1 Last quarter</span></div>
         </div>
 
-        <div>
-          <label>Email</label>
-          <input type="email" [(ngModel)]="donor.email" class="form-input">
+        <div class="premium-stat-card card-blue">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Total Requests</p>
+              <h2 class="stat-number">{{ totalRequests }}</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-layer-group"></i></div>
+          </div>
+          <div class="card-trend text-muted"><span>All-time system queries</span></div>
         </div>
 
-        <div>
-          <label>Phone</label>
-          <input type="text" [(ngModel)]="donor.phone" class="form-input">
+        <div class="premium-stat-card card-orange">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Pending Requests</p>
+              <h2 class="stat-number text-warning">{{ pendingRequests }}</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+          </div>
+          <div class="card-trend text-warning"><i class="fa-solid fa-triangle-exclamation"></i> <span>Requires attention</span></div>
         </div>
 
-        <div>
-          <label>City</label>
-          <input type="text" [(ngModel)]="donor.city" class="form-input">
+        <div class="premium-stat-card card-green">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Accepted Requests</p>
+              <h2 class="stat-number text-success">{{ acceptedRequests }}</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-circle-check"></i></div>
+          </div>
+          <div class="card-trend text-success"><i class="fa-solid fa-spinner fa-spin-fast"></i> <span>In Transit / Processing</span></div>
         </div>
 
-        <div>
-          <label>Age</label>
-          <input type="number" [(ngModel)]="donor.age" class="form-input">
+        <div class="premium-stat-card card-purple">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Completed Drops</p>
+              <h2 class="stat-number">{{ completedRequests }}</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+          </div>
+          <div class="card-trend text-success"><i class="fa-solid fa-check-double"></i> <span>Successfully delivered</span></div>
         </div>
 
-        <div>
-          <label>Weight</label>
-          <input type="number" [(ngModel)]="donor.weight" class="form-input">
+        <div class="premium-stat-card card-teal">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Lives Saved</p>
+              <h2 class="stat-number text-teal">24</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-people-roof"></i></div>
+          </div>
+          <div class="card-trend text-teal"><i class="fa-solid fa-sparkles"></i> <span>Community Impact Hero</span></div>
         </div>
+
+        <div class="premium-stat-card card-gold">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Donation Points</p>
+              <h2 class="stat-number">1,240</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-award"></i></div>
+          </div>
+          <div class="card-trend text-gold"><i class="fa-solid fa-bolt"></i> <span>Redeemable Rewards</span></div>
+        </div>
+
+        <div class="premium-stat-card card-dark">
+          <div class="card-inner-flex">
+            <div>
+              <p class="stat-label">Donor Rank</p>
+              <h2 class="stat-number">#142</h2>
+            </div>
+            <div class="stat-gradient-icon"><i class="fa-solid fa-crown"></i></div>
+          </div>
+          <div class="card-trend text-purple"><i class="fa-solid fa-arrow-trend-up"></i> <span>Top 5% in District</span></div>
+        </div>
+      </section>
+
+      <div class="content-split-layout">
+        
+        <div class="split-left-column">
+          
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Quick Operations Workspace</h3>
+            <div class="quick-actions-flex-grid">
+              <button class="qa-item-btn item-red">
+                <div class="qa-icon-box"><i class="fa-solid fa-kit-medical"></i></div>
+                <span>Request Blood</span>
+              </button>
+              <button class="qa-item-btn item-blue">
+                <div class="qa-icon-box"><i class="fa-solid fa-users-viewfinder"></i></div>
+                <span>Find Donor</span>
+              </button>
+              <button class="qa-item-btn item-green" routerLink="/my-requests">
+                <div class="qa-icon-box"><i class="fa-solid fa-id-card"></i></div>
+                <span>Update Profile</span>
+              </button>
+              <button class="qa-item-btn item-purple">
+                <div class="qa-icon-box"><i class="fa-solid fa-notes-medical"></i></div>
+                <span>Donation History</span>
+              </button>
+              <button class="qa-item-btn item-orange">
+                <div class="qa-icon-box"><i class="fa-solid fa-phone-emergency"></i></div>
+                <span>Emergency Help</span>
+              </button>
+              <button class="qa-item-btn item-teal">
+                <div class="qa-icon-box"><i class="fa-solid fa-map-location-dot"></i></div>
+                <span>Nearby Donors</span>
+              </button>
+              <button class="qa-item-btn item-indigo">
+                <div class="qa-icon-box"><i class="fa-solid fa-building-ngo"></i></div>
+                <span>Blood Banks</span>
+              </button>
+              <button class="qa-item-btn item-pink">
+                <div class="qa-icon-box"><i class="fa-solid fa-calendar-check"></i></div>
+                <span>Appointments</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-header-flex">
+              <h3 class="card-heading-title"><i class="fa-solid fa-bell"></i> Live Activity Notifications Timeline</h3>
+              <span class="badge-pill-count" *ngIf="notifications.length > 0">{{ notifications.length }} New</span>
+            </div>
+
+            <div class="empty-state-wrapper" *ngIf="notifications.length === 0">
+              <div class="empty-icon-shield"><i class="fa-solid fa-bell-slash"></i></div>
+              <h4>All caught up!</h4>
+              <p>No new notifications at the moment. We will alert you when critical tasks pop up.</p>
+            </div>
+
+            <div class="notification-timeline-container" *ngIf="notifications.length > 0">
+              <div class="timeline-notification-card" *ngFor="let item of notifications">
+                <div class="timeline-decorator">
+                  <div class="timeline-node-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
+                  <div class="timeline-connector-line"></div>
+                </div>
+                <div class="timeline-body-content">
+                  <div class="timeline-card-header">
+                    <span class="timeline-time-stamp"><i class="fa-regular fa-clock"></i> Just now</span>
+                    <button class="timeline-delete-action" (click)="deleteNotification(item.id)" title="Dismiss this record">
+                      <i class="fa-solid fa-trash-can"></i>
+                    </button>
+                  </div>
+                  <p class="timeline-message-text">{{ item.message }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-radar"></i> Urgent Transfusion Requests Near Your Location</h3>
+            <div class="emergency-requests-stack">
+              
+              <div class="emergency-tracker-card critical-border">
+                <div class="em-card-top">
+                  <div class="em-blood-badge">A+</div>
+                  <div class="em-meta-details">
+                    <h4>Metro General Super Speciality Hospital</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> Sector 6, Downtown Hub | <i class="fa-solid fa-route"></i> 1.2 km away</p>
+                  </div>
+                  <span class="urgency-badge status-critical">CRITICAL</span>
+                </div>
+                <div class="em-card-metrics">
+                  <div class="m-box"><span>Required Units</span><strong>4 Units</strong></div>
+                  <div class="m-box"><span>Request Time</span><strong>15 mins ago</strong></div>
+                </div>
+                <div class="em-card-footer">
+                  <button class="action-respond-btn"><i class="fa-solid fa-truck-medical"></i> Accept & Navigate</button>
+                </div>
+              </div>
+
+              <div class="emergency-tracker-card high-border">
+                <div class="em-card-top">
+                  <div class="em-blood-badge">O+</div>
+                  <div class="em-meta-details">
+                    <h4>Red Cross Trauma Response Center</h4>
+                    <p><i class="fa-solid fa-location-dot"></i> North Highway Bypass | <i class="fa-solid fa-route"></i> 4.8 km away</p>
+                  </div>
+                  <span class="urgency-badge status-high">HIGH URGENCY</span>
+                </div>
+                <div class="em-card-metrics">
+                  <div class="m-box"><span>Required Units</span><strong>2 Units</strong></div>
+                  <div class="m-box"><span>Request Time</span><strong>1 hour ago</strong></div>
+                </div>
+                <div class="em-card-footer">
+                  <button class="action-respond-btn btn-secondary-variant">Accept & Navigate</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div class="content-card">
+            <div class="card-header-flex">
+              <h3 class="card-heading-title"><i class="fa-solid fa-id-card-clip"></i> Secure Personal Credentials Profile</h3>
+              <div class="action-header-buttons">
+                <button class="header-util-btn btn-status-toggle" (click)="donor.available = !donor.available">
+                  <i class="fa-solid fa-arrows-rotate"></i> Toggle Availability Status
+                </button>
+              </div>
+            </div>
+
+            <div class="profile-summary-view-grid">
+              <div class="view-item-box"><strong>Full Registered Name</strong><span>{{ donor.name }}</span></div>
+              <div class="view-item-box"><strong>Email Address</strong><span>{{ donor.email }}</span></div>
+              <div class="view-item-box"><strong>Mobile Connectivity</strong><span>{{ donor.phone }}</span></div>
+              <div class="view-item-box"><strong>Current City Location</strong><span>{{ donor.city }}</span></div>
+              <div class="view-item-box"><strong>Calculated Age</strong><span>{{ donor.age }} Years</span></div>
+              <div class="view-item-box"><strong>Body Mass Weight</strong><span>{{ donor.weight }} Kg</span></div>
+              <div class="view-item-box"><strong>Blood Classification</strong><span class="text-primary-bold">{{ donor.bloodGroup }}</span></div>
+              <div class="view-item-box"><strong>System Broadcast Status</strong>
+                <span class="status-indicator-tag" [class.bg-success-light]="donor.available">
+                  {{ donor.available ? 'Listed Publicly Available' : 'Hidden / Suspended' }}
+                </span>
+              </div>
+            </div>
+
+            <div class="horizontal-divider-dashed"></div>
+
+            <div class="form-control-identity-wrapper">
+              <h4 class="form-section-subtitle"><i class="fa-solid fa-user-pen"></i> Direct Management Form (Instant Two-Way Binding Workspace)</h4>
+              
+              <div class="form-inputs-responsive-grid">
+                <div class="input-element-container">
+                  <label class="native-form-label">Full Profile Name</label>
+                  <div class="input-icon-relative">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" [(ngModel)]="donor.name" class="native-premium-input">
+                  </div>
+                </div>
+
+                <div class="input-element-container">
+                  <label class="native-form-label">Email Interface Endpoints</label>
+                  <div class="input-icon-relative">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" [(ngModel)]="donor.email" class="native-premium-input">
+                  </div>
+                </div>
+
+                <div class="input-element-container">
+                  <label class="native-form-label">Secure Contact Line</label>
+                  <div class="input-icon-relative">
+                    <i class="fa-solid fa-phone"></i>
+                    <input type="text" [(ngModel)]="donor.phone" class="native-premium-input">
+                  </div>
+                </div>
+
+                <div class="input-element-container">
+                  <label class="native-form-label">Operational City Node</label>
+                  <div class="input-icon-relative">
+                    <i class="fa-solid fa-city"></i>
+                    <input type="text" [(ngModel)]="donor.city" class="native-premium-input">
+                  </div>
+                </div>
+
+                <div class="input-element-container">
+                  <label class="native-form-label">Age Metric (Years)</label>
+                  <div class="input-icon-relative">
+                    <i class="fa-solid fa-cake-candles"></i>
+                    <input type="number" [(ngModel)]="donor.age" class="native-premium-input">
+                  </div>
+                </div>
+
+                <div class="input-element-container">
+                  <label class="native-form-label">Weight Metric (Kilograms)</label>
+                  <div class="input-icon-relative">
+                    <i class="fa-solid fa-weight-scale"></i>
+                    <input type="number" [(ngModel)]="donor.weight" class="native-premium-input">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-submission-wrapper-row">
+                <button class="native-submit-action-btn" (click)="updateProfile()">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Push Profile Updates to Server
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-medal"></i> Gamified Donation Rewards & Badges Repository</h3>
+            <div class="badges-flex-showcase">
+              <div class="achievement-badge-node active-badge">
+                <div class="badge-icon-circle"><i class="fa-solid fa-award"></i></div>
+                <span>🏅 First Blood</span>
+                <p>Unlocked</p>
+              </div>
+              <div class="achievement-badge-node active-badge">
+                <div class="badge-icon-circle"><i class="fa-solid fa-heart-pulse"></i></div>
+                <span>❤️ Life Saver</span>
+                <p>Unlocked</p>
+              </div>
+              <div class="achievement-badge-node active-badge">
+                <div class="badge-icon-circle"><i class="fa-solid fa-shield-check"></i></div>
+                <span>⭐ Verified Donor</span>
+                <p>Unlocked</p>
+              </div>
+              <div class="achievement-badge-node active-badge">
+                <div class="badge-icon-circle"><i class="fa-solid fa-fire-flame-curved"></i></div>
+                <span>🔥 Active Donor</span>
+                <p>Unlocked</p>
+              </div>
+              <div class="achievement-badge-node locked-badge" title="Donate 10+ times to break lock">
+                <div class="badge-icon-circle"><i class="fa-solid fa-crown"></i></div>
+                <span>👑 Hero Donor</span>
+                <p>Locked</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-chart-line"></i> Annual Analytics & Donation Activity Matrix</h3>
+            <div class="mock-chart-analytics-visualization">
+              <div class="chart-y-axis-labels">
+                <span>10</span><span>5</span><span>0</span>
+              </div>
+              <div class="chart-bars-container-flex">
+                <div class="bar-group-node"><div class="bar-fill fill-donations" style="height: 80%;"></div><div class="bar-fill fill-requests" style="height: 50%;"></div><span class="bar-label">Jan-Mar</span></div>
+                <div class="bar-group-node"><div class="bar-fill fill-donations" style="height: 60%;"></div><div class="bar-fill fill-requests" style="height: 90%;"></div><span class="bar-label">Apr-Jun</span></div>
+                <div class="bar-group-node"><div class="bar-fill fill-donations" style="height: 45%;"></div><div class="bar-fill fill-requests" style="height: 30%;"></div><span class="bar-label">Jul-Sep</span></div>
+                <div class="bar-group-node"><div class="bar-fill fill-donations" style="height: 95%;"></div><div class="bar-fill fill-requests" style="height: 70%;"></div><span class="bar-label">Oct-Dec</span></div>
+              </div>
+            </div>
+            <div class="chart-legend-flex-row">
+              <span class="lg-node fill-donations">Donations Conducted</span>
+              <span class="lg-node fill-requests">Requests Facilitated</span>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="split-right-column">
+          
+          <div class="content-card variant-gradient-bg">
+            <h3 class="card-heading-title text-white"><i class="fa-solid fa-shield-heart"></i> Blood Safety & Donation Eligibility</h3>
+            <div class="circular-progress-analytics-wrapper">
+              <div class="circular-progress-emulated">
+                <div class="inner-value-circle">
+                  <h3>100%</h3>
+                  <p>Eligible</p>
+                </div>
+              </div>
+              <div class="eligibility-verdict-text text-white">
+                <h4>Safely Cleared for Donation</h4>
+                <p>Your last donation date satisfies the safe rest period condition standard.</p>
+              </div>
+            </div>
+            <div class="horizontal-divider-white"></div>
+            <div class="health-reminders-vertical-stack">
+              <h5>Essential Pre-Donation Protocol:</h5>
+              <div class="h-reminder-row"><i class="fa-solid fa-glass-water"></i> <span>Drink minimum 500ml water beforehand.</span></div>
+              <div class="h-reminder-row"><i class="fa-solid fa-bed"></i> <span>Ensure 7-8 hours of sound sleep cycle.</span></div>
+              <div class="h-reminder-row"><i class="fa-solid fa-apple-whole"></i> <span>Consume healthy non-fatty meals.</span></div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-diagram-nested"></i> Distribution Compatibility Matrix</h3>
+            <div class="compatibility-centerpiece-infographic">
+              <div class="active-donor-center-disc">
+                <span class="label">Your Type</span>
+                <span class="type-txt">{{ donor.bloodGroup }}</span>
+              </div>
+              <div class="compatibility-split-metrics">
+                <div class="comp-box shadow-green">
+                  <h6>Can Give To</h6>
+                  <div class="tags-flex-row">
+                    <span class="tag-pill badge-green">{{ donor.bloodGroup }}</span>
+                    <span class="tag-pill badge-green" *ngIf="donor.bloodGroup === 'O-' || donor.bloodGroup === 'A-' || donor.bloodGroup === 'A+'">AB+</span>
+                    <span class="tag-pill badge-green" *ngIf="donor.bloodGroup === 'O-'">O+</span>
+                  </div>
+                </div>
+                <div class="comp-box shadow-blue">
+                  <h6>Can Receive From</h6>
+                  <div class="tags-flex-row">
+                    <span class="tag-pill badge-blue">O-</span>
+                    <span class="tag-pill badge-blue" *ngIf="donor.bloodGroup !== 'O-' && donor.bloodGroup !== 'O+'">{{ donor.bloodGroup }}</span>
+                    <span class="tag-pill badge-blue" *ngIf="donor.bloodGroup === 'O+'">O+</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-heart-pulse"></i> Vital Signs Summary</h3>
+            <div class="vitals-vertical-grid">
+              <div class="vital-node-row">
+                <div class="v-meta"><i class="fa-solid fa-weight-scale text-orange"></i> <span>Body Mass Index</span></div>
+                <strong>{{ (donor.weight / ((1.75)*(1.75))) | number:'1.1-1' }} <small class="text-muted">Healthy</small></strong>
+              </div>
+              <div class="vital-node-row">
+                <div class="v-meta"><i class="fa-solid fa-droplet text-red"></i> <span>Hemoglobin Level</span></div>
+                <strong>14.2 <small class="text-muted">g/dL</small></strong>
+              </div>
+              <div class="vital-node-row">
+                <div class="v-meta"><i class="fa-solid fa-wave-square text-green"></i> <span>Average Pulse Rate</span></div>
+                <strong>72 <small class="text-muted">bpm</small></strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-calendar-days"></i> Blood Program Calendar</h3>
+            <div class="mini-calendar-layout-widget">
+              <div class="cal-month-header"><strong>July 2026</strong></div>
+              <div class="cal-days-matrix-grid">
+                <span class="cal-day-lbl">M</span><span class="cal-day-lbl">T</span><span class="cal-day-lbl">W</span><span class="cal-day-lbl">T</span><span class="cal-day-lbl">F</span><span class="cal-day-lbl">S</span><span class="cal-day-lbl">S</span>
+                <span>1</span><span>2</span><span>3</span><span class="cal-day-node dynamic-today">4</span><span>5</span><span>6</span><span>7</span>
+                <span>8</span><span>9</span><span class="cal-day-node has-camp" title="Blood Drive Camp Organizing">10</span><span>11</span><span>12</span><span>13</span><span>14</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card">
+            <h3 class="card-heading-title"><i class="fa-solid fa-trophy text-gold"></i> Top Community Donors Leaderboard</h3>
+            <div class="leaderboard-ranking-stack">
+              <div class="leaderboard-row-node rank-1">
+                <div class="rank-badge">1</div>
+                <div class="donor-summary-meta"><strong>Aarav Sharma</strong><span>2,450 Points | 18 Donations</span></div>
+                <i class="fa-solid fa-crown text-gold"></i>
+              </div>
+              <div class="leaderboard-row-node rank-2">
+                <div class="rank-badge">2</div>
+                <div class="donor-summary-meta"><strong>Priya Patel</strong><span>2,100 Points | 15 Donations</span></div>
+              </div>
+              <div class="leaderboard-row-node rank-3">
+                <div class="rank-badge">3</div>
+                <div class="donor-summary-meta"><strong>Rahul Verma</strong><span>1,850 Points | 12 Donations</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="content-card tips-card-variant">
+            <div class="rotating-card-content">
+              <div class="sparkle-icon-badge"><i class="fa-solid fa-lightbulb"></i></div>
+              <h4>Daily Healthcare Strategy Tip</h4>
+              <p>"Consuming vitamin C rich foods like citrus fruits, broccoli, or strawberries right after donating blood optimizes safe and fast iron replacement in your body."</p>
+            </div>
+          </div>
+
+          <div class="content-card facts-card-variant">
+            <div class="rotating-card-content">
+              <div class="sparkle-icon-badge"><i class="fa-solid fa-circle-info"></i></div>
+              <h4>Verified Clinical Bio Fact</h4>
+              <p>"Plasma constitutes roughly 55% of your blood volume, and contains 92% water alongside vital proteins essential to treat emergency trauma casualties."</p>
+            </div>
+          </div>
+
+        </div>
+
       </div>
 
-      <button class="update-btn" (click)="updateProfile()">
-        Update Profile
-      </button>
-    </div>
-
-    <div class="requests-card">
-      <h2>Dashboard Statistics</h2>
-
-      <div class="stats-container">
-        <div class="stat-card">
-          <h3>Total Requests</h3>
-          <h2>{{ totalRequests }}</h2>
+      <section class="content-card layout-fullwidth-override">
+        <h3 class="card-heading-title"><i class="fa-solid fa-route"></i> Your Historic Lifesaving Milestone Journey</h3>
+        <div class="journey-milestones-horizontal-flow">
+          <div class="journey-node-milestone historical-passed">
+            <div class="j-icon-circle"><i class="fa-solid fa-clipboard-check"></i></div>
+            <h6>System Onboarding</h6>
+            <p>Verified Member</p>
+          </div>
+          <div class="journey-node-milestone historical-passed">
+            <div class="j-icon-circle"><i class="fa-solid fa-droplet"></i></div>
+            <h6>Initial Transfusion</h6>
+            <p>Completed Successfully</p>
+          </div>
+          <div class="journey-node-milestone historical-passed">
+            <div class="j-icon-circle"><i class="fa-solid fa-heart"></i></div>
+            <h6>5+ Club Milestone</h6>
+            <p>Elite Donor Status</p>
+          </div>
+          <div class="journey-node-milestone active-current">
+            <div class="j-icon-circle"><i class="fa-solid fa-shield-heart"></i></div>
+            <h6>Active Readiness</h6>
+            <p>Awaiting Emergency Alerts</p>
+          </div>
         </div>
+      </section>
 
-        <div class="stat-card">
-          <h3>Pending</h3>
-          <h2>{{ pendingRequests }}</h2>
-        </div>
-
-        <div class="stat-card">
-          <h3>Accepted</h3>
-          <h2>{{ acceptedRequests }}</h2>
-        </div>
-
-        <div class="stat-card">
-          <h3>Completed</h3>
-          <h2>{{ completedRequests }}</h2>
-        </div>
-      </div>
-    </div>
-
+    </main>
   </div>
+
+  <footer class="dashboard-footer-bar">
+    <div class="footer-left">
+      <strong>BloodCare SaaS Enterprise Ecosystem</strong>
+      <span class="footer-meta-divider">|</span>
+      <span>Saving Lives Safely Via Connected Tech Architecture ❤️</span>
+    </div>
+    <div class="footer-right">
+      <span>Production Engine Build: <strong>v1.0.4-Stable</strong></span>
+    </div>
+  </footer>
 </div>

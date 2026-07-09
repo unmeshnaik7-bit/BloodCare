@@ -1,38 +1,126 @@
-<div class="login-container">
+<div class="login-page">
+
+  <!-- LEFT SIDE -->
+  <div class="login-left">
+
+    <div class="overlay">
+
+      <h1>Donate Blood</h1>
+      <h2>Save Lives ❤️</h2>
+
+      <p>
+        Join thousands of donors across India and help save lives in emergency situations.
+      </p>
+
+    </div>
+
+  </div>
+
+  <!-- RIGHT SIDE -->
+  <div class="login-right">
 
     <div class="login-card">
 
-       <div class="text-center mb-4">
-        <i class="fa-solid fa-droplet text-danger fs-1"></i>
-        <h2 class="mt-2 fw-bold">BloodCare Login</h2>
-        <p class="text-muted">
-          Join our donor network and help save lives.
-        </p>
+      <div class="login-header">
+
+        <i class="fa-solid fa-droplet"></i>
+
+        <h2>Welcome Back</h2>
+
+        <p>Login to BloodCare</p>
+
       </div>
 
+      <form #loginForm="ngForm">
+
+        <!-- Email / Phone -->
         <input
-            type="text"
-            placeholder="Email or Phone Number"
-            class="form-control"
-            [(ngModel)]="emailOrphone" required>
+          type="text"
+          name="emailOrPhone"
+          placeholder="Email or Phone Number"
+          class="form-control"
+          [(ngModel)]="emailOrphone"
+          #emailPhone="ngModel"
+          required
+          pattern="(^[0-9]{10}$)|(^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$)">
 
-        <input
-            type="password"
-            placeholder="Password"
-            class="form-control"
-            [(ngModel)]="password" required>
+        <div class="error"
+          *ngIf="emailPhone.invalid && emailPhone.touched">
 
-        <button
-            class="btn-primary"
-            (click)="login()">
-            Login
-        </button>
+          <small *ngIf="emailPhone.errors?.['required']">
+            Required field
+          </small>
 
-        <div class="login-footer">
-            Don't have an account?
-            <a routerLink="/register">Register</a>
+          <small *ngIf="emailPhone.errors?.['pattern']">
+            Invalid Email or Phone
+          </small>
+
         </div>
 
+        <!-- Password -->
+        <div class="password-box">
+
+          <input
+            [type]="showPassword ? 'text' : 'password'"
+            name="password"
+            placeholder="Password"
+            class="form-control"
+            [(ngModel)]="password"
+            #passwordField="ngModel"
+            required
+            minlength="6">
+
+          <i
+            class="fa"
+            [class.fa-eye]="!showPassword"
+            [class.fa-eye-slash]="showPassword"
+            (click)="showPassword = !showPassword">
+          </i>
+
+        </div>
+
+        <div class="error"
+          *ngIf="passwordField.invalid && passwordField.touched">
+
+          <small>Password must be + characters</small>
+
+        </div>
+
+        <!-- FORGOT PASSWORD -->
+        <div class="login-options">
+
+          <label>
+            <input type="checkbox"> Remember me
+          </label>
+
+          <a routerLink="/forgot-password">
+            Forgot Password?
+          </a>
+
+        </div>
+
+        <!-- LOGIN BUTTON -->
+        <button
+          class="login-btn"
+          [disabled]="loginForm.invalid"
+          (click)="login()">
+
+          Login
+
+        </button>
+
+      </form>
+
+      <div class="signup-link">
+
+        Don't have an account?
+        <a routerLink="/register">Create Account</a>
+  
+
+      </div>
+
     </div>
+
+  </div>
 
 </div>

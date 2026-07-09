@@ -1,103 +1,277 @@
-<div class="container py-5">
+<div class="dashboard-container">
+  
+  <div class="dashboard-banner">
+    <div class="banner-overlay"></div>
+    <div class="banner-graphic">
+      <i class="fa-solid fa-heart-pulse banner-heart-icon"></i>
+    </div>
+  </div>
 
-  <div class="profile-card">
+  <div class="dashboard-grid">
+    
+    <div class="grid-left">
+      
+      <div class="premium-card profile-summary-card text-center">
+        <div class="profile-img-container">
+          <img [src]="getProfileImage()" class="profile-img" alt="Profile Image">
+          <label for="profileImage" class="avatar-edit-overlay" title="Change Photo">
+            <i class="fa-solid fa-camera"></i>
+          </label>
+        </div>
 
-    <!-- ================= HEADER ================= -->
+        <h2 class="donor-name">{{ donor.name }}</h2>
+        <!-- <p class="donor-meta-sub"><i class="fa-solid fa-id-badge"></i> Donor ID: #BC-{{ donor.id || '88492' }}</p> -->
 
-    <div class="profile-header">
+        <div class="badge-row">
+          <span class="blood-badge">
+            🩸 {{ donor.bloodGroup }}
+          </span>
+          <span class="status-badge" [ngClass]="donor.available ? 'available' : 'not-available'">
+            <i class="fa-solid" [ngClass]="donor.available ? 'fa-circle-check' : 'fa-circle-xmark'"></i>
+            {{ donor.available ? 'Available' : 'Not Available' }}
+          </span>
+          <span class="verified-badge">
+            <i class="fa-solid fa-shield-check"></i> Verified Donor
+          </span>
+        </div>
 
-      <img
-        [src]="getProfileImage()"
-        class="profile-img"
-        alt="Profile Image">
+        <div class="completion-section">
+          <div class="completion-header">
+            <span>Profile Completion</span>
+            <strong>85%</strong>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: 85%;"></div>
+          </div>
+        </div>
 
-      <h2>{{ donor.name }}</h2>
+        <div class="upload-section" style="margin-top: 1.5rem;">
+          <input
+            type="file"
+            id="profileImage"
+            accept="image/*"
+            hidden
+            (change)="onFileSelected($event)">
+          
+          <div class="upload-actions-group">
+            <label for="profileImage" class="btn btn-light choose-btn">
+              <i class="fa-solid fa-folder-open"></i> Change Photo
+            </label>
+            <button class="btn btn-success upload-btn" (click)="uploadImage()">
+              <i class="fa-solid fa-cloud-arrow-up"></i> Upload Image
+            </button>
+          </div>
+        </div>
 
-      <span class="blood-badge">
-        🩸 {{ donor.bloodGroup }}
-      </span>
+        <hr class="card-divider">
 
-      <div class="upload-section">
+        <div class="summary-details">
+          <div class="summary-row">
+            <span class="s-label"><i class="fa-solid fa-location-dot"></i> City:</span>
+            <span class="s-val">{{ donor.city }}</span>
+          </div>
+          <div class="summary-row">
+            <span class="s-label"><i class="fa-solid fa-calendar-day"></i> Member Since:</span>
+            <span class="s-val">Jan 2024</span>
+          </div>
+          <div class="summary-row">
+            <span class="s-label"><i class="fa-solid fa-droplet"></i> Last Donation:</span>
+            <span class="s-val">02 Months Ago</span>
+          </div>
+          <div class="summary-row">
+            <span class="s-label"><i class="fa-solid fa-clock"></i> Next Eligible:</span>
+            <span class="s-val text-success font-weight-bold">Eligible Now</span>
+          </div>
+        </div>
+      </div>
 
-        <input
-          type="file"
-          id="profileImage"
-          accept="image/*"
-          hidden
-          (change)="onFileSelected($event)">
+      <div class="premium-card">
+        <h4 class="section-title"><i class="fa-solid fa-sliders"></i> Quick Actions</h4>
+        <div class="actions-list">
+          <button class="action-item-btn"><i class="fa-solid fa-user-pen"></i> Edit Profile</button>
+          <button class="action-item-btn"><i class="fa-solid fa-key"></i> Change Password</button>
+          <button class="action-item-btn"><i class="fa-solid fa-history"></i> Donation History</button>
+          <button class="action-item-btn btn-highlight"><i class="fa-solid fa-id-card"></i> Download Donor Card</button>
+        </div>
+      </div>
 
-        <label
-          for="profileImage"
-          class="btn btn-light choose-btn">
-
-          📁 Choose Image
-
-        </label>
-
-        <button
-          class="btn btn-success upload-btn"
-          (click)="uploadImage()">
-
-          ⬆ Upload Image
-
-        </button>
-
+      <div class="premium-card emergency-card">
+        <h4 class="section-title text-white"><i class="fa-solid fa-kit-medical"></i> Emergency Support</h4>
+        <p class="emergency-text">Need urgent assistance or matching request options?</p>
+        <a href="tel:1800123456" class="emergency-link"><i class="fa-solid fa-phone"></i> 1800-123-456</a>
+        <a href="mailto:support@bloodcare.com" class="emergency-link"><i class="fa-solid fa-envelope"></i> support@bloodcare.com</a>
       </div>
 
     </div>
 
-    <!-- ================= BODY ================= -->
-
-    <div class="profile-body">
-
-      <h4 class="section-title">
-        Personal Information
-      </h4>
-
-      <div class="info-grid">
-
-        <div class="info-card">
-          <label>Name</label>
-          <p>{{ donor.name }}</p>
+    <div class="grid-right">
+      
+      <div class="stats-grid">
+        <div class="stat-box-card">
+          <div class="stat-icon-wrapper blood-bg"><i class="fa-solid fa-droplet"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Blood Group</p>
+            <h3 class="stat-value">{{ donor.bloodGroup }}</h3>
+          </div>
         </div>
-
-        <div class="info-card">
-          <label>Email</label>
-          <p>{{ donor.email }}</p>
+        <div class="stat-box-card">
+          <div class="stat-icon-wrapper count-bg"><i class="fa-solid fa-heart"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Donation Count</p>
+            <h3 class="stat-value">04 <span class="stat-subtext">Times</span></h3>
+          </div>
         </div>
-
-        <div class="info-card">
-          <label>Phone</label>
-          <p>{{ donor.phone }}</p>
+        <div class="stat-box-card">
+          <div class="stat-icon-wrapper level-bg"><i class="fa-solid fa-award"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Donor Level</p>
+            <h3 class="stat-value">Silver</h3>
+          </div>
         </div>
-
-        <div class="info-card">
-          <label>Age</label>
-          <p>{{ donor.age }}</p>
+        <div class="stat-box-card">
+          <div class="stat-icon-wrapper lives-bg"><i class="fa-solid fa-star"></i></div>
+          <div class="stat-info">
+            <p class="stat-label">Lives Impacted</p>
+            <h3 class="stat-value">12 <span class="stat-subtext">People</span></h3>
+          </div>
         </div>
+      </div>
 
-        <div class="info-card">
-          <label>City</label>
-          <p>{{ donor.city }}</p>
+      <div class="premium-card profile-body">
+        <h4 class="section-title"><i class="fa-solid fa-user-shield"></i> Personal Information</h4>
+        
+        <div class="info-grid">
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-user"></i></div>
+            <div class="info-content">
+              <label>Full Name</label>
+              <p>{{ donor.name }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+            <div class="info-content">
+              <label>Email Address</label>
+              <p>{{ donor.email }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+            <div class="info-content">
+              <label>Phone Number</label>
+              <p>{{ donor.phone }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-cake-candles"></i></div>
+            <div class="info-content">
+              <label>Age</label>
+              <p>{{ donor.age }} Yrs</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-venus-mars"></i></div>
+            <div class="info-content">
+              <label>Gender / DOB</label>
+              <p>{{ donor.gender }} / {{ donor.date_of_birth }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-weight-scale"></i></div>
+            <div class="info-content">
+              <label>Weight</label>
+              <p>{{ donor.weight }} Kg</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+            <div class="info-content">
+              <label>City & Pincode</label>
+              <p>{{ donor.city }} - {{ donor.pincode }}</p>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="info-content">
+              <label>District & State</label>
+              <p>{{ donor.district }}, {{ donor.state }}</p>
+            </div>
+          </div>
         </div>
+      </div>
 
-        <div class="info-card">
-          <label>Availability</label>
-
-          <span
-            class="status-badge"
-            [ngClass]="donor.available ? 'available' : 'not-available'">
-
-            {{ donor.available ? 'Available' : 'Not Available' }}
-
-          </span>
-
+      <div class="premium-card">
+        <h4 class="section-title"><i class="fa-solid fa-trophy"></i> Donor Achievements</h4>
+        <div class="achievements-flex">
+          <div class="badge-item active-badge">
+            <div class="badge-icon-circle"><i class="fa-solid fa-droplet"></i></div>
+            <span>First Donor</span>
+          </div>
+          <div class="badge-item active-badge">
+            <div class="badge-icon-circle"><i class="fa-solid fa-user-check"></i></div>
+            <span>Verified</span>
+          </div>
+          <div class="badge-item active-badge">
+            <div class="badge-icon-circle"><i class="fa-solid fa-hand-holding-heart"></i></div>
+            <span>Life Saver</span>
+          </div>
+          <div class="badge-item locked-badge">
+            <div class="badge-icon-circle"><i class="fa-solid fa-calendar-check"></i></div>
+            <span>Regular Donor</span>
+          </div>
+          <div class="badge-item locked-badge">
+            <div class="badge-icon-circle"><i class="fa-solid fa-bolt"></i></div>
+            <span>Active Member</span>
+          </div>
         </div>
+      </div>
 
+      <div class="premium-card">
+        <h4 class="section-title"><i class="fa-solid fa-chart-line"></i> Recent Activity Timeline</h4>
+        <div class="timeline-container">
+          <div class="timeline-item">
+            <div class="timeline-marker marker-success"><i class="fa-solid fa-check"></i></div>
+            <div class="timeline-content">
+              <h5>Donation Accepted</h5>
+              <p>Your request to donate at City General Hospital was approved.</p>
+              <span class="timeline-time">2 days ago</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"><i class="fa-solid fa-eye"></i></div>
+            <div class="timeline-content">
+              <h5>Blood Request Viewed</h5>
+              <p>You reviewed urgent B+ emergency requests near your location.</p>
+              <span class="timeline-time">1 week ago</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"><i class="fa-solid fa-image"></i></div>
+            <div class="timeline-content">
+              <h5>Image Uploaded</h5>
+              <p>Profile avatar successfully verified and changed.</p>
+              <span class="timeline-time">2 weeks ago</span>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-marker"><i class="fa-solid fa-user-gear"></i></div>
+            <div class="timeline-content">
+              <h5>Profile Updated</h5>
+              <p>Personal profile fields successfully calibrated.</p>
+              <span class="timeline-time">1 month ago</span>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
 
   </div>
-
 </div>
